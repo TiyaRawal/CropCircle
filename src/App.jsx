@@ -8,11 +8,11 @@ import AboutUs from './Buyers/AboutUs'
 import AllCategories from './Buyers/AllCategories'
 import Products from './Buyers/Products'
 import FAQ from './Buyers/FAQ'
-import WhoWeServe from './Buyers/Whoweserve'
 import Footer from './Buyers/Footer'
 import JoinUs from './Buyers/JoinUs'
 import LoginAs from './Buyers/LoginAs'
 import Home from './Buyers/Home'
+import WhoWeServe from './Buyers/Whoweserve'
 
 function App() {
 
