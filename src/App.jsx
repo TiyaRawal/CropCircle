@@ -12,7 +12,7 @@ import Footer from './Buyers/Footer'
 import JoinUs from './Buyers/JoinUs'
 import LoginAs from './Buyers/LoginAs'
 import Home from './Buyers/Home'
-import WhoWeServe from './Buyers/Whoweserve'
+import WhoWeServe from './Buyers/Whoweserve.jsx'
 
 function App() {
 
