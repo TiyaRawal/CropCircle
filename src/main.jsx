@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
-import './colorTheme.css'
+import './Styles/colorTheme.css'
 
 createRoot(document.getElementById('root')).render(
     <App />
