@@ -12,7 +12,7 @@ import Footer from './Buyers/Footer'
 import JoinUs from './Buyers/JoinUs'
 import LoginAs from './Buyers/LoginAs'
 import Home from './Buyers/Home'
-import WhoWeServe from './Buyers/Whoweserve.jsx'
+import Whoweserve from './Buyers/Whoweserve'
 
 function App() {
 
@@ -32,7 +32,7 @@ function App() {
       <Route path="products" element={<Products/>} />
       <Route path="faqs" element={<FAQ/>} />
       <Route path="aboutus" element={<AboutUs/>} />
-      <Route path="/whoweserve" element={<WhoWeServe />} />
+      <Route path="/whoweserve" element={<Whoweserve />} />
       <Route path="/footer" element={<Footer />} />
       <Route path="/joinus" element={<JoinUs />} />
       <Route path="/loginas" element={<LoginAs/>} />
