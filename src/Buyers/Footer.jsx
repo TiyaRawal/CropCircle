@@ -28,7 +28,7 @@ function Footer() {
   const mainLinks = [
     { label: "Home", to: "/" },
     { label: "About Us", to: "/aboutus" },
-    { label: "Who We Serve", to: "/whoweserve" },
+    { label: "Who We Serve", to: "/who-we-serve" },
     { label: "Products", to: "/products" },
     { label: "FAQs", to: "/faqs" }
   ];

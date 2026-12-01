@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
@@ -48,7 +47,7 @@ function Navbar() {
                                 Products
                             </NavLink>
 
-                            <NavLink to="/whoweserve" className={({ isActive }) => `navbar-link ${isActive ? "navbar-link-active" : ""}`}>
+                            <NavLink to="/who-we-serve" className={({ isActive }) => `navbar-link ${isActive ? "navbar-link-active" : ""}`}>
                                 Who We Serve
                             </NavLink>
 
@@ -86,7 +85,7 @@ function Navbar() {
                             <div className="navbar-mobile-panel">
                                 <Link to="/">Home</Link>
                                 <Link to="/products">Products</Link>
-                                <Link to="/whoweserve">Who We Serve</Link>
+                                <Link to="/who-we-serve">Who We Serve</Link>
                                 <Link to="/aboutus">About Us</Link>
                                 <Link to="/faqs">FAQ</Link>
                                 <Link to="/joinus">Sign Up</Link>

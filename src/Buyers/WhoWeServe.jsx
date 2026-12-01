@@ -16,7 +16,7 @@ const images = {
   harvest: "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=1100&q=90"
 };
 
-function Whoweserve() {
+function WhoWeServe() {
   useEffect(() => {
     const page = document.querySelector(".serve-page");
     if (!page) return;
@@ -155,4 +155,4 @@ function Whoweserve() {
   );
 }
 
-export default Whoweserve;
+export default WhoWeServe;
