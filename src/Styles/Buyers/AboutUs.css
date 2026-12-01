@@ -1,0 +1,672 @@
+/* CROPCIRCLE — ABOUT US */
+.about-page{width:100%;overflow:hidden;background:var(--background);color:var(--text-primary)}
+.about-page *,.about-page *::before,.about-page *::after{box-sizing:border-box}
+.about-page a{text-decoration:none}
+.about-page img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Hero: compact public-page banner with the original central collage composition. */
+.about-hero{position:relative;isolation:isolate;height:365px;min-height:365px;overflow:hidden;background:linear-gradient(115deg,#103b29 0%,#174c32 52%,#123d2b 100%);color:#fff}
+.about-hero-texture{position:absolute;inset:0;z-index:-1;opacity:.12;background-image:radial-gradient(#fff 0.7px,transparent .7px);background-size:17px 17px;mask-image:linear-gradient(90deg,black,transparent 75%)}
+.about-hero::before{position:absolute;content:"";width:480px;height:480px;right:-155px;top:-315px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.about-hero-inner{position:relative;z-index:2;max-width:1180px;height:100%;margin:0 auto;padding:23px 24px 20px}
+.about-breadcrumb{position:relative;z-index:5;display:flex;align-items:center;flex-wrap:wrap;gap:9px;color:rgba(255,255,255,.72);font-size:10px}
+.about-breadcrumb a{color:rgba(255,255,255,.76);transition:color .25s ease}.about-breadcrumb a:hover{color:var(--yellow)}.about-breadcrumb span:last-child{color:var(--yellow);font-weight:700}
+.about-hero-grid{position:static;min-height:0;display:block;padding:0}
+.about-hero-copy{position:absolute;z-index:3;left:50%;top:51%;width:min(680px,54%);padding:0;text-align:center;transform:translate(-50%,-43%)}
+.about-hero-kicker{display:inline-flex;align-items:center;gap:10px;color:var(--yellow);font-size:9px;font-weight:850;letter-spacing:1.9px}
+.about-hero-kicker i{width:7px;height:7px;border-radius:50%;background:var(--cherry-light);box-shadow:0 0 0 4px #e88c9830}
+.about-hero-copy h1{max-width:720px;margin:15px auto 14px;color:#fffdf8;font-family:Georgia,"Times New Roman",serif;font-size:clamp(39px,4.3vw,62px);font-weight:500;line-height:1.05;letter-spacing:-1.5px}
+.about-hero-copy h1 em{color:var(--yellow);font-weight:400}
+.about-hero-copy>p{max-width:570px;margin:0 auto;color:#ffffffdf;font-family:Georgia,"Times New Roman",serif;font-size:12px;line-height:1.8}
+.about-hero-link{display:inline-flex;align-items:center;gap:9px;margin-top:17px;padding:8px 0;border-bottom:1px solid #f2c65d9c;color:var(--yellow);font-size:10px;font-weight:850;transition:gap .25s}.about-hero-link:hover{gap:15px}
+.about-hero-note{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;color:#ffffffbd;font-size:8px;font-weight:850;letter-spacing:1.25px}.about-note-mark{width:25px;height:25px;display:grid;place-items:center;border:1px solid #ffffff40;border-radius:50%;color:var(--yellow)}.about-hero-note b{padding:0 4px;color:var(--yellow)}
+.about-hero-collage{position:absolute;inset:0;z-index:1;pointer-events:none}
+.about-collage-image{position:absolute;overflow:hidden;border:4px solid #fffdf8;border-radius:8px;box-shadow:0 13px 28px #061d1538;opacity:.98;will-change:transform}
+.about-collage-image img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.collage-left-top{left:-1.2%;top:37px;width:30%;height:205px;transform:rotate(4deg)}
+.collage-right-top{right:1.4%;top:32px;width:29%;height:205px;transform:rotate(-4deg)}
+.collage-left-bottom{left:2.5%;bottom:-66px;width:33%;height:190px;transform:rotate(-2.5deg)}
+.collage-right-bottom{right:4%;bottom:-65px;width:30%;height:190px;transform:rotate(2deg)}
+.about-hero-bottom-line{position:absolute;z-index:4;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--cherry) 0 17%,var(--yellow) 17% 42%,var(--sage) 42% 100%)}
+
+/* Consistent section width, spacing and heading language. */
+.about-section{max-width:1180px;margin:0 auto;padding:66px 24px 72px}
+.about-eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--primary-light);font-size:8px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+.about-eyebrow::before{content:"";width:18px;height:2px;background:var(--cherry)}
+.about-story-layout{display:grid;grid-template-columns:1fr .92fr;align-items:center;gap:65px}
+.about-story-visual{position:relative;min-width:0;min-height:365px;padding:0 52px 35px 0}
+.about-story-image-main{position:absolute;inset:0 52px 35px 0;overflow:hidden;border-radius:8px;box-shadow:0 12px 28px #20272014}
+.about-story-image-main img,.about-story-image-small img{transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.about-story-visual:hover img{transform:scale(1.045)}
+.about-story-image-small{position:absolute;right:0;bottom:0;width:43%;height:48%;overflow:hidden;border:6px solid var(--background);border-radius:8px;box-shadow:0 9px 25px #20272020}
+.about-story-stamp{position:absolute;left:18px;bottom:54px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:5px;background:var(--yellow);color:var(--primary);font-size:8px;font-weight:900;letter-spacing:.7px;line-height:1.35;box-shadow:0 6px 16px #20272020}
+.about-story-stamp svg{width:28px;height:28px;padding:5px;border-radius:50%;background:#174c3212}
+.about-story-copy{padding:4px 0}
+.about-story-copy h2,.about-section-heading h2,.about-values-intro h2,.about-how-heading h2{margin:10px 0 0;color:var(--text-primary);font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3.15vw,41px);font-weight:500;line-height:1.12;letter-spacing:-.8px}
+.about-story-copy h2 em,.about-section-heading h2 em,.about-values-intro h2 em,.about-how-heading h2 em{color:var(--cherry);font-weight:400}
+.about-story-copy p{margin:0 0 13px;color:var(--text-secondary);font-size:11px;line-height:1.9}
+.about-story-copy .about-story-lead{margin:19px 0 14px;color:var(--primary);font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5}
+.about-inline-link{display:inline-flex;align-items:center;gap:7px;margin-top:5px;color:var(--cherry);font-size:10px;font-weight:900;transition:gap .2s}.about-inline-link:hover{gap:13px}
+
+/* Farmer and Buyer imagery is integrated into the cards, not used as decoration around the title. */
+.about-people-section{background:#f1f4ed}
+.about-people-inner{max-width:1180px;margin:auto;padding:64px 24px 70px;display:grid;grid-template-columns:.72fr 1.28fr;align-items:center;gap:44px}
+.about-section-heading>p{max-width:285px;margin:14px 0 0;color:var(--text-secondary);font-size:11px;line-height:1.85}
+.about-role-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-role-card{position:relative;min-height:305px;overflow:hidden;border-radius:8px;background:var(--primary);color:#fff;box-shadow:0 7px 20px #20272010;isolation:isolate;transition:transform .35s,box-shadow .35s}
+.about-role-card>img{position:absolute;inset:0;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.about-role-card:hover{transform:translateY(-6px);box-shadow:0 15px 28px #20272020}.about-role-card:hover>img{transform:scale(1.06)}
+.about-role-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b241b35 0%,#0b241bd9 100%)}
+.about-buyer-card .about-role-overlay{background:linear-gradient(180deg,#142c2040 0%,#142c20e8 100%)}
+.about-role-content{position:relative;min-height:305px;padding:20px 19px 19px;display:flex;flex-direction:column;align-items:flex-start}
+.about-role-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.about-role-top>span:first-child{font-size:8px;font-weight:900;letter-spacing:1.4px;color:#fff}
+.about-role-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:var(--yellow);color:var(--primary)}
+.about-role-card h3{margin:auto 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:500;line-height:1.08;color:#fff}
+.about-role-card h3 em{color:var(--yellow);font-weight:400}
+.about-role-card p{max-width:265px;margin:0;color:#ffffffdf;font-size:10px;line-height:1.8}
+.about-role-card a{display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding-bottom:5px;border-bottom:1px solid var(--yellow);color:var(--yellow);font-size:9px;font-weight:900}
+.about-role-card a svg{transition:transform .2s}.about-role-card a:hover svg{transform:translate(3px,-3px)}
+
+/* Values: editorial image + compact list, following the site's card proportions. */
+.about-values{display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:58px}
+.about-values-intro>p{max-width:305px;margin:14px 0 20px;color:var(--text-secondary);font-size:11px;line-height:1.85}
+.about-values-image{height:155px;max-width:340px;overflow:hidden;border-radius:7px;box-shadow:0 8px 20px #20272012}
+.about-values-image img{transition:transform .7s}.about-values-image:hover img{transform:scale(1.05)}
+.about-value-list{border-top:1px solid var(--border)}
+.about-value-card{display:grid;grid-template-columns:76px 39px 1fr 20px;align-items:center;gap:13px;padding:13px 9px;border-bottom:1px solid var(--border);transition:background .25s,padding .25s}
+.about-value-card:hover{padding-left:15px;background:#ffffffa8}
+.about-value-thumb{width:76px;height:64px;overflow:hidden;border-radius:5px}.about-value-thumb img{transition:transform .55s}.about-value-card:hover .about-value-thumb img{transform:scale(1.08)}
+.about-value-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:6px;color:var(--primary)}
+.about-value-card.sage .about-value-icon{background:#e5eee0}.about-value-card.peach .about-value-icon{background:#f9e5d9;color:#a84d3f}.about-value-card.yellow .about-value-icon{background:#fff1c8;color:#8b6718}
+.about-value-card h3{margin:0 0 4px;color:var(--text-primary);font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:600}
+.about-value-card p{margin:0;color:var(--text-secondary);font-size:10px;line-height:1.7}
+.about-value-arrow{color:var(--cherry);transition:transform .2s}.about-value-card:hover .about-value-arrow{transform:translate(3px,-3px)}
+
+/* Visual journey */
+.about-how-section{background:#fff8e9}
+.about-how-inner{max-width:1180px;margin:auto;padding:64px 24px 70px;display:grid;grid-template-columns:.72fr 1.28fr;align-items:center;gap:42px}
+.about-how-heading>p{max-width:280px;margin:14px 0 18px;color:var(--text-secondary);font-size:11px;line-height:1.85}
+.about-how-photo{width:100%;max-width:310px;height:116px;overflow:hidden;border-radius:6px;box-shadow:0 8px 18px #6c552017}.about-how-photo img{transition:transform .7s}.about-how-photo:hover img{transform:scale(1.06)}
+.about-how-flow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:center;gap:7px}
+.about-how-step{min-width:0;min-height:244px;padding:10px 11px 17px;border:1px solid #eee6d2;border-radius:7px;background:var(--surface);box-shadow:0 5px 15px #66562b0a;transition:transform .3s,box-shadow .3s}
+.about-how-step:hover{transform:translateY(-6px);box-shadow:0 12px 24px #65552a18}
+.about-how-photo-tile{height:91px;overflow:hidden;margin-bottom:12px;border-radius:4px}.about-how-photo-tile img{transition:transform .65s}.about-how-step:hover .about-how-photo-tile img{transform:scale(1.07)}
+.about-how-icon{width:37px;height:37px;display:grid;place-items:center;margin-bottom:12px;border-radius:6px;background:#e6efe1;color:var(--primary)}
+.about-how-step:nth-of-type(2) .about-how-icon{background:var(--peach);color:#9c5141}.about-how-step:nth-of-type(3) .about-how-icon{background:#fff0c5;color:#8a671b}
+.about-how-step h3{margin:0 0 6px;color:var(--text-primary);font-family:Georgia,"Times New Roman",serif;font-size:16px;font-weight:600}
+.about-how-step p{margin:0;color:var(--text-secondary);font-size:9px;line-height:1.75}
+.about-flow-connector{display:grid;place-items:center;color:var(--cherry)}
+
+/* Quote: a quiet, light editorial pause rather than another dark photo banner. */
+.about-quote{position:relative;isolation:isolate;min-height:235px;display:grid;place-items:center;overflow:hidden;padding:38px 24px;background:linear-gradient(115deg,#f7ebed 0%,#fff8e9 52%,#f1f4ed 100%);text-align:center}
+.about-quote::before{position:absolute;inset:15px;content:"";border:1px solid #e5c9b8;border-radius:7px;pointer-events:none}
+.about-quote::after{position:absolute;content:"“";left:8%;top:-35px;color:#e9d8bd;font-family:Georgia,"Times New Roman",serif;font-size:220px;line-height:1;opacity:.55;z-index:-1}
+.about-quote-panel{position:relative;max-width:850px;padding:20px 35px 17px}
+.about-quote-mark{width:39px;height:39px;display:grid;place-items:center;margin:0 auto 15px;border-radius:50%;background:var(--yellow);color:var(--primary);box-shadow:0 0 0 7px #f2c65d30}
+.about-quote-panel>p{margin:0 auto 14px;color:var(--primary);font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,2.8vw,34px);line-height:1.35}
+.about-quote-caption{color:var(--cherry);font-size:8px;font-weight:900;letter-spacing:2px}
+.about-closing{max-width:1180px;min-height:90px;margin:auto;padding:19px 24px;display:flex;align-items:center;gap:13px}
+.about-closing-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:50%;background:var(--blush);color:var(--cherry)}
+.about-closing>p{flex:1;margin:0;color:var(--text-secondary);font-size:11px;line-height:1.7}.about-closing>p strong{color:var(--primary)}
+.about-closing>a{display:inline-flex;align-items:center;gap:7px;color:var(--cherry);font-size:10px;font-weight:900;white-space:nowrap;transition:gap .2s}.about-closing>a:hover{gap:12px}
+
+/* Entrance motion: hero is shown immediately; remaining content reveals as it enters view. */
+.about-reveal{--reveal-delay:0ms;transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay)}
+.about-motion-ready .about-reveal{opacity:0;transform:translateY(24px)}
+.about-motion-ready .about-reveal.is-visible{opacity:1;transform:translateY(0)}
+.about-hero .about-reveal{transition-duration:.85s}
+.about-hero .about-reveal.is-visible{animation:aboutHeroSettle .85s both}
+@keyframes aboutHeroSettle{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+.about-story-visual.about-reveal{transform:translateX(-22px)}
+.about-motion-ready .about-story-visual.about-reveal.is-visible{transform:translateX(0)}
+.about-role-card.about-reveal:nth-child(2){transition-delay:130ms}
+.about-how-step.about-reveal{transition-delay:var(--reveal-delay)}
+.about-role-card.about-reveal.is-visible,.about-value-card.about-reveal.is-visible,.about-how-step.about-reveal.is-visible{transform:translateY(0)}
+.about-story-image-main img,.about-story-image-small img,.about-values-image img,.about-how-photo img,.about-how-photo-tile img,.about-value-thumb img{transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.about-story-visual:hover img,.about-values-image:hover img,.about-how-photo:hover img,.about-how-step:hover img,.about-value-card:hover img{transform:scale(1.055)}
+@media(hover:hover){.about-collage-image:hover img{transform:scale(1.07)}.about-role-card:hover>img{transform:scale(1.07)}}
+
+@media(max-width:1050px){.about-hero-copy{width:60%}.about-hero-copy h1{font-size:clamp(35px,4.6vw,50px)}.collage-left-top{width:29%;height:170px}.collage-right-top{width:28%;height:170px}.collage-left-bottom{width:32%;height:150px}.collage-right-bottom{width:29%;height:150px}.about-people-inner,.about-how-inner{grid-template-columns:1fr;gap:27px}.about-section-heading>p,.about-how-heading>p{max-width:480px}.about-values{gap:35px}.about-how-flow{max-width:850px}}
+@media(max-width:700px){.about-hero{height:auto;min-height:490px}.about-hero-inner{min-height:490px;padding:19px 18px 24px}.about-hero-copy{top:82px;left:18px;width:calc(100% - 36px);transform:none;text-align:left}.about-hero-copy h1{max-width:500px;margin:12px 0;font-size:clamp(34px,8vw,46px)}.about-hero-copy>p{max-width:480px;margin:0;font-size:11px}.about-hero-link{margin-top:11px}.about-hero-note{justify-content:flex-start;margin-top:10px}.collage-left-top{left:-4%;top:auto;bottom:28px;width:48%;height:130px;transform:rotate(-3deg)}.collage-right-top{right:-3%;top:auto;bottom:20px;width:48%;height:130px;transform:rotate(3deg)}.collage-left-bottom,.collage-right-bottom{display:none}.about-section{padding:48px 19px 53px}.about-story-layout{grid-template-columns:1fr;gap:30px}.about-story-visual{min-height:290px;padding:0 40px 28px 0}.about-story-image-main{inset:0 40px 28px 0}.about-story-image-small{width:42%;height:46%;border-width:5px}.about-story-stamp{left:12px;bottom:42px}.about-story-copy h2,.about-section-heading h2,.about-values-intro h2,.about-how-heading h2{font-size:32px}.about-story-copy .about-story-lead{font-size:17px}.about-people-inner,.about-how-inner{padding:48px 19px 53px}.about-role-cards{grid-template-columns:1fr 1fr;gap:10px}.about-role-card,.about-role-content{min-height:285px}.about-role-content{padding:16px 13px}.about-role-card h3{font-size:23px}.about-role-card p{font-size:9px}.about-role-top>span:first-child{font-size:7px;letter-spacing:1px}.about-role-icon{width:32px;height:32px}.about-values{grid-template-columns:1fr;gap:25px}.about-values-image{max-width:none;height:135px}.about-value-card{grid-template-columns:64px 35px 1fr 17px;gap:9px;padding:11px 3px}.about-value-thumb{width:64px;height:57px}.about-value-icon{width:34px;height:34px}.about-value-card h3{font-size:15px}.about-value-card p{font-size:9px}.about-how-photo{max-width:none;height:130px}.about-how-flow{grid-template-columns:1fr;gap:8px}.about-how-step{min-height:unset;padding:11px 12px 15px}.about-how-photo-tile{height:125px}.about-flow-connector{height:19px;transform:rotate(90deg)}.about-quote{min-height:220px;padding:32px 18px}.about-quote::before{inset:9px}.about-quote::after{left:2%;top:-18px;font-size:150px}.about-quote-panel{padding:15px 14px}.about-quote-panel>p{font-size:23px}.about-closing{padding:17px 19px 22px;flex-wrap:wrap;gap:10px}.about-closing>p{flex-basis:calc(100% - 50px)}.about-closing>a{margin-left:47px}}
+@media(max-width:420px){.about-role-cards{grid-template-columns:1fr}.about-role-card,.about-role-content{min-height:260px}.about-role-content{padding:18px}.about-role-card h3{font-size:26px}.about-value-card{grid-template-columns:54px 32px 1fr 15px;gap:7px}.about-value-thumb{width:54px;height:52px}.about-value-card h3{font-size:14px}.about-value-card p{font-size:8px}.about-hero-copy h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.about-page *,.about-page *::before,.about-page *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.about-motion-ready .about-reveal{opacity:1;transform:none}}
+
+/* Refined CropCircle hero: one atmospheric photograph, with produce stories framing the copy. */
+.about-hero{height:365px;min-height:365px;background:#123d2b}
+.about-hero-background{position:absolute;inset:0;z-index:-3;background-position:center 48%;background-size:cover;transform:scale(1.025);animation:aboutHeroBackground 1.5s ease-out both}
+.about-hero::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,35,24,.84),rgba(13,55,37,.88) 32%,rgba(13,55,37,.91) 68%,rgba(7,35,24,.82)),linear-gradient(0deg,rgba(8,36,25,.3),rgba(8,36,25,.16))}
+.about-hero-texture{z-index:-1;opacity:.16;background-image:radial-gradient(#fff 0.65px,transparent .65px);background-size:19px 19px;mask-image:linear-gradient(90deg,transparent,black 22%,black 78%,transparent)}
+.about-hero-inner{max-width:1180px;padding:24px 24px 22px}
+.about-hero-copy{top:51%;width:min(690px,52%);transform:translate(-50%,-43%)}
+.about-hero-copy h1{font-size:clamp(39px,4.15vw,60px);line-height:1.04}
+.about-hero-copy>p{max-width:580px;font-size:12px}
+.about-hero-collage{z-index:1}
+.about-collage-image{width:16.2%;height:91px;border:3px solid #fffdf8;border-radius:7px;box-shadow:0 10px 25px #061d1555;opacity:.96}
+.collage-left-top{left:1.1%;top:42px;width:16.7%;height:91px;transform:rotate(-4deg)}
+.collage-left-middle{display:block;left:2.7%;top:145px;width:15.5%;height:91px;transform:rotate(3deg)}
+.collage-left-bottom{left:1.2%;bottom:22px;width:16.8%;height:91px;transform:rotate(-2deg)}
+.collage-right-top{right:1.2%;top:40px;width:16.7%;height:91px;transform:rotate(3.5deg)}
+.collage-right-middle{display:block;right:2.7%;top:145px;width:15.5%;height:91px;transform:rotate(-3deg)}
+.collage-right-bottom{right:1.1%;bottom:22px;width:16.8%;height:91px;transform:rotate(2deg)}
+.about-hero-note{margin-top:13px}
+@keyframes aboutHeroBackground{from{transform:scale(1.1);filter:saturate(.75)}to{transform:scale(1.025);filter:saturate(1)}}
+
+/* Farmer / Buyer are clean typographic cards, not photo cards. */
+.about-role-card{background:var(--primary);color:#fff;isolation:isolate}
+.about-role-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.23;background-image:radial-gradient(#fff 0.75px,transparent .75px);background-size:15px 15px;mask-image:linear-gradient(135deg,black,transparent 75%)}
+.about-role-card::after{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:-85px;bottom:-120px;border:1px solid #ffffff2c;border-radius:50%;box-shadow:0 0 0 22px #ffffff0b,0 0 0 48px #ffffff08}
+.about-farmer-card{background:linear-gradient(145deg,#174c32 0%,#246b43 100%)}
+.about-buyer-card{background:linear-gradient(145deg,#f2c65d 0%,#e9ad45 100%);color:#263526}
+.about-buyer-card::before{opacity:.13;background-image:radial-gradient(#174c32 0.75px,transparent .75px)}
+.about-buyer-card::after{border-color:#174c3230;box-shadow:0 0 0 22px #174c3209,0 0 0 48px #174c3207}
+.about-role-content{min-height:305px;padding:22px 21px 20px}
+.about-buyer-card .about-role-top>span:first-child,.about-buyer-card h3,.about-buyer-card p{color:#24372a}
+.about-buyer-card h3 em{color:#fffdf8}
+.about-buyer-card .about-role-icon{background:var(--primary);color:var(--yellow)}
+.about-buyer-card a{color:#263b2d;border-color:var(--primary)}
+.about-buyer-card .about-role-overlay{display:none}
+.about-role-card:hover{transform:translateY(-7px);box-shadow:0 18px 32px #20272020}
+
+/* A light, calm quote pause with its own visual identity. */
+.about-quote{background:linear-gradient(115deg,#fffaf0 0%,#f7ebed 48%,#f3f6ee 100%)}
+.about-quote::before{inset:17px 5.2%;border:1px solid #d9c9ae;border-radius:8px}
+.about-quote::after{color:#e4d6b9;opacity:.45}
+.about-quote-panel{max-width:820px;padding:23px 35px 19px}
+.about-quote-panel>p{max-width:760px;font-size:clamp(22px,2.5vw,32px)}
+
+/* Every major section background and every content element has its own reveal timing. */
+.about-motion-ready .about-bg-reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.about-motion-ready .about-bg-reveal.is-visible{opacity:1;transform:translateY(0)}
+.about-motion-ready .about-reveal{opacity:0;transform:translateY(25px);transition:opacity .78s ease,transform .78s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.about-motion-ready .about-reveal.is-visible{opacity:1;transform:translateY(0)}
+.about-story-visual.about-reveal{transform:translateX(-25px)}
+.about-motion-ready .about-story-visual.about-reveal.is-visible{transform:translateX(0)}
+.about-role-card.about-reveal:nth-child(2){transition-delay:150ms}
+.about-value-card.about-reveal:nth-child(2){transition-delay:100ms}
+.about-value-card.about-reveal:nth-child(3){transition-delay:200ms}
+.about-how-step.about-reveal:nth-of-type(3){transition-delay:120ms}
+.about-how-step.about-reveal:nth-of-type(5){transition-delay:240ms}
+.about-collage-image{animation:aboutCollageIn .95s cubic-bezier(.2,.7,.2,1) both}
+.collage-left-top{animation-delay:.12s}.collage-left-middle{animation-delay:.25s}.collage-left-bottom{animation-delay:.38s}.collage-right-top{animation-delay:.18s}.collage-right-middle{animation-delay:.31s}.collage-right-bottom{animation-delay:.44s}
+@keyframes aboutCollageIn{from{opacity:0;filter:blur(4px)}to{opacity:.96;filter:blur(0)}}
+.about-role-card,.about-value-card,.about-how-step,.about-story-visual,.about-values-image,.about-how-photo{will-change:transform}
+.about-hero-link svg,.about-inline-link svg,.about-closing>a svg{transition:transform .25s ease}
+.about-hero-link:hover svg,.about-inline-link:hover svg,.about-closing>a:hover svg{transform:translate(4px,-1px)}
+
+@media(max-width:1050px){
+ .about-hero-copy{width:57%}
+ .about-collage-image{width:15%;height:78px}
+ .collage-left-top{left:1%;width:15%;height:78px}.collage-left-middle{left:2%;width:14%;height:78px}.collage-left-bottom{left:1%;width:15%;height:78px}
+ .collage-right-top{right:1%;width:15%;height:78px}.collage-right-middle{right:2%;width:14%;height:78px}.collage-right-bottom{right:1%;width:15%;height:78px}
+}
+@media(max-width:700px){
+ .about-hero{height:auto;min-height:500px}
+ .about-hero-inner{min-height:500px;padding:18px 18px 24px}
+ .about-hero-copy{top:78px;left:18px;width:calc(100% - 36px);transform:none;text-align:center}
+ .about-hero-copy h1{margin:12px auto;font-size:clamp(34px,8vw,44px)}
+ .about-hero-copy>p{margin:0 auto;font-size:11px}
+ .about-hero-note{justify-content:center}
+ .about-collage-image{height:82px;width:43%;border-width:3px}
+ .collage-left-top{left:-2%;top:auto;bottom:118px;width:43%;height:82px;transform:rotate(-3deg)}
+ .collage-left-middle{left:5%;top:auto;bottom:27px;width:39%;height:82px;transform:rotate(2deg)}
+ .collage-left-bottom{display:none}
+ .collage-right-top{right:-2%;top:auto;bottom:118px;width:43%;height:82px;transform:rotate(3deg)}
+ .collage-right-middle{right:5%;top:auto;bottom:27px;width:39%;height:82px;transform:rotate(-2deg)}
+ .collage-right-bottom{display:none}
+ .about-role-content{min-height:285px;padding:16px 13px}
+ .about-quote::before{inset:10px}
+}
+@media(prefers-reduced-motion:reduce){.about-motion-ready .about-bg-reveal,.about-motion-ready .about-reveal{opacity:1;transform:none;transition:none}.about-collage-image,.about-hero-background{animation:none}}
+
+/* Final visual polish: clean role cards and more intentional photo treatment. */
+.about-role-card::before,
+.about-role-card::after {
+  content: none !important;
+  display: none !important;
+}
+.about-role-card {
+  border: 1px solid rgba(23, 76, 50, .12);
+  box-shadow: 0 8px 24px rgba(32, 39, 32, .08);
+}
+.about-farmer-card {
+  background: #174c32 !important;
+}
+.about-buyer-card {
+  background: #f2c65d !important;
+  color: #202720 !important;
+}
+.about-role-content {
+  background: transparent;
+}
+.about-role-icon {
+  border-radius: 7px !important;
+  box-shadow: none !important;
+}
+.about-role-card h3,
+.about-role-card p,
+.about-role-card a {
+  position: relative;
+  z-index: 1;
+}
+.about-buyer-card h3 em {
+  color: #fffdf8 !important;
+}
+.about-role-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(32, 39, 32, .13);
+}
+
+/* Give every photo a useful crop: avoid isolated staple crops and grain close-ups. */
+.about-collage-image img,
+.about-story-image-main img,
+.about-story-image-small img,
+.about-values-image img,
+.about-value-thumb img,
+.about-how-photo img,
+.about-how-photo-tile img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.collage-left-top img { object-position: center 52%; }
+.collage-left-middle img { object-position: center 42%; }
+.collage-left-bottom img { object-position: center 58%; }
+.collage-right-top img { object-position: center 48%; }
+.collage-right-middle img { object-position: center 48%; }
+.collage-right-bottom img { object-position: center 52%; }
+.about-story-image-main img { object-position: center 52%; }
+.about-story-image-small img { object-position: center 45%; }
+.about-values-image img { object-position: center 48%; }
+.about-how-photo img { object-position: center 52%; }
+.about-how-photo-tile img { object-position: center 45%; }
+
+/* Individual motion cues keep the page lively without making every section move alike. */
+.about-hero-copy .about-hero-kicker { animation: aboutKickerIn .75s .1s both; }
+.about-hero-copy h1 { animation: aboutTitleIn .95s .18s both; }
+.about-hero-copy > p { animation: aboutTextIn .85s .32s both; }
+.about-hero-link { animation: aboutTextIn .8s .45s both; }
+.about-hero-note { animation: aboutTextIn .8s .58s both; }
+.about-story-image-main { animation: aboutPhotoSettle 1s .12s both; }
+.about-story-image-small { animation: aboutPhotoSettle 1s .28s both; }
+.about-role-card { transition: transform .35s ease, box-shadow .35s ease, background-color .35s ease; }
+.about-value-thumb img,
+.about-how-photo-tile img,
+.about-story-visual img { transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+.about-value-card:hover .about-value-thumb img,
+.about-how-step:hover .about-how-photo-tile img { filter: saturate(1.12); }
+.about-quote-panel { animation: aboutQuoteFloat 6s ease-in-out infinite; }
+@keyframes aboutKickerIn { from { opacity: 0; letter-spacing: 5px; transform: translateY(-10px); } to { opacity: 1; letter-spacing: 1.9px; transform: translateY(0); } }
+@keyframes aboutTitleIn { from { opacity: 0; transform: translateY(24px); filter: blur(5px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes aboutTextIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes aboutPhotoSettle { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes aboutQuoteFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-copy .about-hero-kicker,
+  .about-hero-copy h1,
+  .about-hero-copy > p,
+  .about-hero-link,
+  .about-hero-note,
+  .about-story-image-main,
+  .about-story-image-small,
+  .about-quote-panel { animation: none !important; }
+}
+
+/* FINAL IMAGE + HERO REFINEMENT */
+.about-hero-background {
+  background-position: center 52% !important;
+  filter: saturate(1.08) contrast(1.04);
+  animation: aboutHeroBackground 1.6s ease-out both;
+}
+.about-hero::after {
+  background: linear-gradient(90deg,
+    rgba(9, 31, 23, .78) 0%,
+    rgba(12, 39, 28, .74) 25%,
+    rgba(12, 39, 28, .78) 50%,
+    rgba(12, 39, 28, .72) 75%,
+    rgba(9, 31, 23, .78) 100%),
+    linear-gradient(0deg, rgba(8, 28, 20, .28), rgba(8, 28, 20, .2));
+}
+.about-hero-copy {
+  width: min(720px, 58%);
+  top: 51%;
+}
+.about-hero-copy h1 {
+  max-width: 760px;
+  font-size: clamp(40px, 4.2vw, 62px);
+  line-height: 1.06;
+}
+.about-hero-copy > p { max-width: 600px; }
+.about-hero-collage { z-index: 2; }
+.about-collage-image {
+  width: 18.5%;
+  height: 108px;
+  border: 4px solid #fffdf8;
+  border-radius: 9px;
+  box-shadow: 0 15px 32px rgba(4, 24, 16, .38);
+  opacity: 1;
+  background: #f7ebed;
+}
+.collage-left-top { left: 1.4%; top: 26px; width: 18.5%; height: 112px; transform: rotate(-5deg); }
+.collage-left-middle { left: 2.6%; top: 143px; width: 17.2%; height: 112px; transform: rotate(3.2deg); }
+.collage-left-bottom { left: 1.1%; bottom: 17px; width: 18.5%; height: 108px; transform: rotate(-2.5deg); }
+.collage-right-top { right: 1.4%; top: 25px; width: 18.5%; height: 112px; transform: rotate(4.2deg); }
+.collage-right-middle { right: 2.6%; top: 143px; width: 17.2%; height: 112px; transform: rotate(-3.3deg); }
+.collage-right-bottom { right: 1.1%; bottom: 17px; width: 18.5%; height: 108px; transform: rotate(2.5deg); }
+.about-collage-image img { object-fit: cover; object-position: center; }
+.collage-left-top img { object-position: center 48%; }
+.collage-left-middle img { object-position: center 55%; }
+.collage-left-bottom img { object-position: center 55%; }
+.collage-right-top img { object-position: center 50%; }
+.collage-right-middle img { object-position: center 50%; }
+.collage-right-bottom img { object-position: center 50%; }
+
+/* The field-to-table cards get a guaranteed visible image frame and balanced crop. */
+.about-how-flow { align-items: stretch; }
+.about-how-step {
+  min-height: 285px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px 12px 18px;
+}
+.about-how-photo-tile {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 132px;
+  min-height: 132px;
+  flex: 0 0 132px;
+  overflow: hidden;
+  margin: 0 0 13px;
+  border-radius: 6px;
+  background: #e8eadf;
+}
+.about-how-photo-tile img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 132px;
+  object-fit: cover !important;
+  object-position: center 50%;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.about-how-step:nth-of-type(1) .about-how-photo-tile img { object-position: center 56%; }
+.about-how-step:nth-of-type(2) .about-how-photo-tile img { object-position: center 50%; }
+.about-how-step:nth-of-type(3) .about-how-photo-tile img { object-position: center 50%; }
+.about-how-step h3 { margin-top: 1px; }
+.about-how-step p { font-size: 10px; line-height: 1.7; }
+.about-how-icon { flex: 0 0 auto; }
+.about-how-photo { height: 175px; max-width: 360px; }
+.about-how-photo img { object-fit: cover; object-position: center 52%; }
+
+@media (max-width: 1050px) {
+  .about-hero-copy { width: 59%; }
+  .about-collage-image { width: 17%; height: 90px; }
+  .collage-left-top { left: 1%; top: 35px; width: 17%; height: 90px; }
+  .collage-left-middle { left: 2%; top: 145px; width: 16%; height: 90px; }
+  .collage-left-bottom { left: 1%; bottom: 18px; width: 17%; height: 90px; }
+  .collage-right-top { right: 1%; top: 35px; width: 17%; height: 90px; }
+  .collage-right-middle { right: 2%; top: 145px; width: 16%; height: 90px; }
+  .collage-right-bottom { right: 1%; bottom: 18px; width: 17%; height: 90px; }
+}
+@media (max-width: 700px) {
+  .about-hero-copy { width: calc(100% - 34px); }
+  .about-collage-image { height: 78px; width: 43%; }
+  .collage-left-top { left: -2%; top: auto; bottom: 115px; width: 43%; height: 78px; }
+  .collage-left-middle { left: 5%; top: auto; bottom: 24px; width: 39%; height: 78px; }
+  .collage-left-bottom { display: none; }
+  .collage-right-top { right: -2%; top: auto; bottom: 115px; width: 43%; height: 78px; }
+  .collage-right-middle { right: 5%; top: auto; bottom: 24px; width: 39%; height: 78px; }
+  .collage-right-bottom { display: none; }
+  .about-how-photo-tile, .about-how-photo-tile img { height: 160px; min-height: 160px; flex-basis: 160px; }
+  .about-how-photo { height: 150px; }
+}
+
+/* Continuous, gentle floating motion for the six hero photographs. */
+.about-hero-collage{overflow:visible}
+.about-collage-image{animation:aboutPhotoFloat 6.8s ease-in-out infinite;transform-origin:center;backface-visibility:hidden}
+.collage-left-top{--photo-tilt:-4deg;animation-delay:-1.1s}
+.collage-left-middle{--photo-tilt:3deg;animation-delay:-3.4s}
+.collage-left-bottom{--photo-tilt:-2deg;animation-delay:-5.2s}
+.collage-right-top{--photo-tilt:3.5deg;animation-delay:-2.2s}
+.collage-right-middle{--photo-tilt:-3deg;animation-delay:-4.1s}
+.collage-right-bottom{--photo-tilt:2deg;animation-delay:-.5s}
+@keyframes aboutPhotoFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(var(--photo-tilt,0deg))}
+  25%{transform:translate3d(0,-9px,0) rotate(calc(var(--photo-tilt,0deg) + .7deg))}
+  50%{transform:translate3d(0,-3px,0) rotate(var(--photo-tilt,0deg))}
+  75%{transform:translate3d(0,7px,0) rotate(calc(var(--photo-tilt,0deg) - .6deg))}
+}
+.about-collage-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.about-collage-image:hover{z-index:4;box-shadow:0 18px 34px #061d1566}
+.about-collage-image:hover img{transform:scale(1.09);filter:saturate(1.08)}
+
+/* Give each section a little movement beyond its initial scroll reveal. */
+.about-story-image-main img{animation:aboutStoryDrift 9s ease-in-out infinite}
+.about-story-image-small img{animation:aboutStoryDrift 8s ease-in-out -2s infinite reverse}
+@keyframes aboutStoryDrift{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.about-story-stamp{animation:aboutStampBob 4.5s ease-in-out infinite}
+@keyframes aboutStampBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.about-role-card{overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,filter .45s ease}
+.about-role-card::after{transition:transform .7s ease,opacity .7s ease}
+.about-role-card:hover::after{transform:scale(1.12);opacity:.7}
+.about-role-icon{transition:transform .4s ease}
+.about-role-card:hover .about-role-icon{transform:translateY(-4px) rotate(-7deg)}
+.about-value-thumb{overflow:hidden}
+.about-value-thumb img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.about-value-card:hover .about-value-thumb img{transform:scale(1.12);filter:saturate(1.12)}
+.about-value-arrow{transition:transform .35s ease}
+.about-value-card:hover .about-value-arrow{transform:translate(4px,-4px)}
+.about-how-photo img,.about-how-photo-tile img{width:100%;height:100%;display:block;object-fit:cover}
+.about-how-photo-tile{position:relative;overflow:hidden}
+.about-how-photo-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#14291b24);pointer-events:none}
+.about-how-step{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,border-color .45s ease}
+.about-how-step:hover{transform:translateY(-7px);box-shadow:0 16px 30px #263b2d18}
+.about-how-icon{transition:transform .4s ease}
+.about-how-step:hover .about-how-icon{transform:translateY(-3px) rotate(5deg)}
+.about-flow-connector{animation:aboutArrowPulse 2.8s ease-in-out infinite}
+@keyframes aboutArrowPulse{0%,100%{opacity:.55;translate:0 0}50%{opacity:1;translate:4px 0}}
+.about-quote-panel{position:relative;overflow:hidden}
+.about-quote-mark{animation:aboutQuoteMark 5s ease-in-out infinite}
+@keyframes aboutQuoteMark{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-8deg) translateY(-4px)}}
+.about-quote-panel>p{animation:aboutQuoteBreath 7s ease-in-out infinite}
+@keyframes aboutQuoteBreath{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 5px 24px #174c3210}}
+.about-closing-icon{animation:aboutClosingSprout 4s ease-in-out infinite}
+@keyframes aboutClosingSprout{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+.about-hero-background{will-change:transform}
+
+@media(max-width:700px){
+ .about-collage-image{animation-duration:7.8s}
+ .about-story-image-main img,.about-story-image-small img{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .about-collage-image,.about-story-image-main img,.about-story-image-small img,.about-story-stamp,.about-flow-connector,.about-quote-mark,.about-quote-panel>p,.about-closing-icon{animation:none!important}
+ .about-how-step,.about-role-card,.about-value-thumb img{transition:none!important}
+}
+
+/* FINAL POLISH: clear breadcrumb, hero-only floating photos, complete content reveals. */
+.about-breadcrumb {
+  position: absolute !important;
+  top: 22px;
+  left: 24px;
+  z-index: 12 !important;
+  padding: 7px 12px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 4px;
+  background: rgba(8, 31, 22, .48);
+  color: rgba(255,255,255,.96) !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.4);
+  backdrop-filter: blur(5px);
+}
+.about-breadcrumb a { color: #fff !important; font-weight: 650; }
+.about-breadcrumb span:last-child { color: var(--yellow) !important; }
+.about-collage-image { opacity: .92; }
+.collage-left-top { top: 43px !important; }
+.collage-right-top { top: 43px !important; }
+.collage-left-middle { top: 158px !important; }
+.collage-right-middle { top: 158px !important; }
+.about-hero::after {
+  background: linear-gradient(90deg, rgba(8,29,21,.42), rgba(8,29,21,.57) 35%, rgba(8,29,21,.57) 65%, rgba(8,29,21,.42)),
+              linear-gradient(0deg, rgba(8,29,21,.24), rgba(8,29,21,.12)) !important;
+}
+/* Only the six hero photographs float continuously. */
+.about-story-image-main img,
+.about-story-image-small img,
+.about-story-stamp,
+.about-flow-connector,
+.about-quote-mark,
+.about-quote-panel > p,
+.about-closing-icon,
+.about-role-icon,
+.about-value-arrow,
+.about-how-icon { animation: none !important; }
+/* Every section and its meaningful text, image and card content gets an entrance reveal. */
+.about-motion-ready .about-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  filter: blur(2px);
+  transition: opacity .82s cubic-bezier(.2,.7,.2,1), transform .82s cubic-bezier(.2,.7,.2,1), filter .82s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.about-motion-ready .about-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+  filter: blur(0);
+}
+.about-motion-ready .about-bg-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .95s ease, transform .95s cubic-bezier(.2,.7,.2,1);
+}
+.about-motion-ready .about-bg-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.about-story-image-main img,
+.about-story-image-small img,
+.about-values-image img,
+.about-value-thumb img,
+.about-how-photo img,
+.about-how-photo-tile img { transition: transform .75s cubic-bezier(.2,.7,.2,1), filter .75s ease; }
+.about-story-visual:hover img,
+.about-values-image:hover img,
+.about-value-card:hover img,
+.about-how-step:hover img { transform: scale(1.055); }
+.about-role-card { transition: transform .38s ease, box-shadow .38s ease; }
+.about-role-card:hover { transform: translateY(-5px); }
+.about-value-card { transition: background .3s ease, padding .3s ease, transform .3s ease; }
+.about-value-card:hover { transform: translateX(4px); }
+.about-how-step { transition: transform .4s ease, box-shadow .4s ease; }
+.about-how-step:hover { transform: translateY(-5px); }
+@media (max-width: 700px) {
+  .about-breadcrumb { top: 14px; left: 14px; }
+  .collage-left-top, .collage-right-top { top: auto !important; }
+  .collage-left-middle, .collage-right-middle { top: auto !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-motion-ready .about-reveal,
+  .about-motion-ready .about-bg-reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .about-collage-image { animation: none !important; }
+}
+
+
+/* Match the breadcrumb used by the other CropCircle public pages (Products). */
+.about-hero-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  min-height: 365px;
+  padding: 24px 24px 22px !important;
+}
+.about-breadcrumb {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 5 !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 9px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: rgba(255,255,255,.72) !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  line-height: normal !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.about-breadcrumb a {
+  color: rgba(255,255,255,.76) !important;
+  font-weight: 400 !important;
+}
+.about-breadcrumb a:hover { color: var(--yellow) !important; }
+.about-breadcrumb span:last-child {
+  color: var(--yellow) !important;
+  font-weight: 700 !important;
+}
+
+/* AOS controls entrance animation; continuous motion is reserved for hero collage photos only. */
+.about-story-image-main img,
+.about-story-image-small img,
+.about-story-stamp,
+.about-flow-connector,
+.about-quote-mark,
+.about-quote-panel,
+.about-quote-panel > p,
+.about-closing-icon,
+.about-role-icon,
+.about-value-arrow,
+.about-how-icon {
+  animation: none !important;
+}
+.about-story-image-main img,
+.about-story-image-small img { transform: none; }
+.about-hero .about-collage-image { animation: aboutPhotoFloat 6.8s ease-in-out infinite; }
+.about-hero .collage-left-top { animation-delay: -1.1s; }
+.about-hero .collage-left-middle { animation-delay: -3.2s; }
+.about-hero .collage-left-bottom { animation-delay: -4.7s; }
+.about-hero .collage-right-top { animation-delay: -2.1s; }
+.about-hero .collage-right-middle { animation-delay: -4s; }
+.about-hero .collage-right-bottom { animation-delay: -5.4s; }
+@media (max-width: 700px) {
+  .about-hero-inner { min-height: 500px; padding: 18px 18px 24px !important; }
+  .about-breadcrumb { position: relative !important; inset: auto !important; }
+}
+
+/* Exact breadcrumb rhythm used by the Products public page. */
+.about-hero .products-breadcrumb {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 9px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, .72) !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  line-height: normal !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.about-hero .products-breadcrumb a {
+  color: rgba(255, 255, 255, .76) !important;
+  font-weight: 400 !important;
+  transition: color .25s ease;
+}
+.about-hero .products-breadcrumb a:hover { color: var(--yellow) !important; }
+.about-hero .products-breadcrumb-current,
+.about-hero .products-breadcrumb > span:last-child {
+  color: var(--yellow) !important;
+  font-weight: 700 !important;
+}
+
+/* AOS must never leave the About page blank while the CDN is loading. */
+.about-page [data-aos] { visibility: visible; }

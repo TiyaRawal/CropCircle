@@ -1,0 +1,27 @@
+:root {
+    --primary: #174C32;
+    --primary-light: #2E8548;
+    --secondary: #78A96B;
+    --sage: #B7CBAA;
+
+    --cherry: #C83D4D;
+    --cherry-light: #E88C98;
+    --yellow: #F2C65D;
+    --peach: #F4C6A8;
+
+    --background: #FFFDF8;
+    --blush: #F7EBED;
+    --surface: #FFFFFF;
+    --soft-gray: #F1F3EF;
+
+    --sky-blue: #A9D8E8;
+    --ocean: #5B9EAE;
+
+    --text-primary: #202720;
+    --text-secondary: #727C72;
+    --border: #E5E9E1;
+
+    --success: #398653;
+    --danger: #C83D4D;
+    --warning: #E5A83D;
+}

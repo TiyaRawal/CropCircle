@@ -1,0 +1,92 @@
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 280 76"
+    width="280"
+    height="76"
+    fill="none"
+>
+    <!-- Logo Symbol -->
+    <g transform="translate(5 5)">
+
+        <!-- Circular growth shape -->
+        <path
+            d="M55 9
+               A29 29 0 1 0 63 50"
+            stroke="#174C32"
+            stroke-width="5"
+            stroke-linecap="round"
+        />
+
+        <!-- Main leaf -->
+        <path
+            d="M32 43
+               C31 25 44 14 62 14
+               C62 31 51 44 32 43Z"
+            fill="#2E8548"
+        />
+
+        <!-- Leaf vein -->
+        <path
+            d="M32 43 C42 33 50 25 59 19"
+            stroke="#FFFDF8"
+            stroke-width="2"
+            stroke-linecap="round"
+        />
+
+        <!-- Small leaf -->
+        <path
+            d="M30 40
+               C17 34 17 23 21 17
+               C34 21 39 30 30 40Z"
+            fill="#78A96B"
+        />
+
+        <!-- Small leaf vein -->
+        <path
+            d="M30 40 L22 21"
+            stroke="#FFFDF8"
+            stroke-width="1.6"
+            stroke-linecap="round"
+        />
+
+        <!-- Field lines -->
+        <path
+            d="M21 53 Q39 45 57 53"
+            stroke="#C83D4D"
+            stroke-width="3"
+            stroke-linecap="round"
+        />
+        <path
+            d="M27 60 Q39 55 51 60"
+            stroke="#78A96B"
+            stroke-width="3"
+            stroke-linecap="round"
+        />
+
+        <!-- Accent dot -->
+        <circle cx="65" cy="12" r="4" fill="#C83D4D"/>
+    </g>
+
+    <!-- Brand Name -->
+    <text
+        x="83"
+        y="43"
+        font-family="Arial, sans-serif"
+        font-size="30"
+        font-weight="800"
+        letter-spacing="-1.4"
+        fill="#174C32"
+    >Crop<tspan fill="#C83D4D">Circle</tspan></text>
+
+    <!-- Tagline -->
+    <text
+        x="85"
+        y="59"
+        font-family="Arial, sans-serif"
+        font-size="8.5"
+        font-weight="700"
+        letter-spacing="2"
+        fill="#727C72"
+    >GROW LOCAL. LIVE FRESH.</text>
+</svg>
