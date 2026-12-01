@@ -15,7 +15,7 @@ import {
   CheckCircle2,
   Leaf
 } from "lucide-react";
-import "../styles/Buyers/Signup.css";
+import "../Styles/Buyers/Signup.css";
 
 const BuyerSignup = () => {
   const [showPassword, setShowPassword] = useState(false);

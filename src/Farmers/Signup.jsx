@@ -14,7 +14,7 @@ import {
   Leaf,
   CheckCircle2
 } from "lucide-react";
-import "../styles/Farmers/Signup.css";
+import "../Styles/Farmers/Signup.css";
 
 const FarmerSignup = () => {
   useEffect(() => {

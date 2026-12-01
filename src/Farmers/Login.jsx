@@ -11,7 +11,7 @@ import {
     CheckCircle2
 } from "lucide-react";
 
-import "../styles/Farmers/Login.css";
+import "../Styles/Farmers/Login.css";
 
 const FarmerLogin = () => {
     useEffect(() => {
