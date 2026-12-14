@@ -1,0 +1,1405 @@
+/* =========================================
+   BUYER ORDER TIMELINE
+   First reference screenshot layout
+========================================= */
+
+.buyer-timeline-page {
+    min-height: 100vh;
+    padding: 30px 0 65px;
+    background: var(--background, #FFFDF8);
+    color: var(--text-primary, #202720);
+    overflow: hidden;
+}
+
+.buyer-timeline-container {
+    width: min(920px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.buyer-timeline-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin-bottom: 25px;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary, #727C72);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .25s ease, transform .3s ease;
+    animation: timelineSlideLeft .65s ease both;
+}
+
+.buyer-timeline-back:hover {
+    color: var(--cherry, #C83D4D);
+    transform: translateX(-5px);
+}
+
+.buyer-timeline-back svg {
+    transition: transform .3s ease;
+}
+
+.buyer-timeline-back:hover svg {
+    transform: translateX(-3px);
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.buyer-timeline-heading {
+    margin-bottom: 24px;
+    animation: timelineHeadingIn .75s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.buyer-timeline-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    color: var(--cherry, #C83D4D);
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.buyer-timeline-eyebrow svg {
+    animation: timelineLeaf 3s ease-in-out infinite;
+}
+
+.buyer-timeline-heading h1 {
+    margin: 0;
+    color: var(--primary, #174C32);
+    font-size: clamp(27px, 3vw, 35px);
+    font-weight: 850;
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+}
+
+.buyer-timeline-heading > p {
+    margin: 7px 0 0;
+    color: var(--text-secondary, #727C72);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   COMMON CARDS
+========================================= */
+
+.buyer-timeline-card,
+.buyer-timeline-reference-card,
+.buyer-timeline-help-card {
+    border: 1px solid var(--border, #E5E9E1);
+    border-radius: 13px;
+    background: var(--surface, #FFFFFF);
+    box-shadow: 0 4px 17px rgba(32, 39, 32, .045);
+    transition:
+        border-color .3s ease,
+        box-shadow .35s ease,
+        transform .35s cubic-bezier(.2, .7, .25, 1);
+}
+
+.buyer-timeline-card {
+    padding: 19px;
+    animation: timelineCardReveal .75s cubic-bezier(.2, .7, .25, 1) both;
+}
+
+.buyer-timeline-card:hover {
+    border-color: rgba(200, 61, 77, .22);
+    box-shadow: 0 10px 28px rgba(32, 39, 32, .075);
+}
+
+.buyer-timeline-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 19px;
+}
+
+.buyer-timeline-heading-icon {
+    display: grid;
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--primary, #174C32);
+    background: #EDF5EF;
+    transition: transform .35s ease, background .3s ease;
+}
+
+.buyer-timeline-card:hover .buyer-timeline-heading-icon {
+    transform: rotate(-7deg) scale(1.07);
+    background: #E5F0E6;
+}
+
+.buyer-timeline-heading-icon.payment {
+    color: var(--cherry, #C83D4D);
+    background: var(--blush, #F7EBED);
+}
+
+.buyer-timeline-card-heading h3 {
+    margin: 0;
+    color: var(--text-primary, #202720);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.buyer-timeline-card-heading p {
+    margin: 4px 0 0;
+    color: var(--text-secondary, #727C72);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   ORDER REFERENCE
+========================================= */
+
+.buyer-timeline-reference-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 18px;
+    margin-bottom: 17px;
+    animation: timelineCardReveal .75s .08s cubic-bezier(.2, .7, .25, 1) both;
+}
+
+.buyer-timeline-reference-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(46, 133, 72, .28);
+    box-shadow: 0 9px 24px rgba(32, 39, 32, .07);
+}
+
+.buyer-timeline-reference-icon {
+    display: grid;
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    border-radius: 11px;
+    color: var(--primary, #174C32);
+    background: #EDF5EF;
+    animation: timelineIconPop .65s .35s both;
+}
+
+.buyer-timeline-reference-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.buyer-timeline-reference-content > span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-secondary, #727C72);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.buyer-timeline-reference-id {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.buyer-timeline-reference-id h3 {
+    overflow: hidden;
+    margin: 0;
+    color: var(--text-primary, #202720);
+    font-size: 14px;
+    font-weight: 850;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.buyer-timeline-reference-id button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border: 1px solid var(--border, #E5E9E1);
+    border-radius: 5px;
+    color: var(--text-secondary, #727C72);
+    background: #FFFFFF;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.buyer-timeline-reference-id button:hover {
+    color: var(--primary, #174C32);
+    border-color: var(--secondary, #78A96B);
+    background: #F4F8F2;
+}
+
+.buyer-timeline-reference-content > p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 5px 0 0;
+    color: var(--text-secondary, #727C72);
+    font-size: 9px;
+}
+
+.buyer-timeline-status-pill {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.buyer-timeline-status-pill.pending {
+    color: #93640F;
+    background: #FFF3D7;
+}
+
+.buyer-timeline-status-pill.accepted {
+    color: #287344;
+    background: #EAF5EC;
+}
+
+.buyer-timeline-status-pill.rejected {
+    color: #B52E3D;
+    background: #FBE3E5;
+}
+
+/* =========================================
+   ORDER PROGRESS
+========================================= */
+
+.buyer-timeline-progress-card {
+    margin-bottom: 17px;
+    padding: 20px 21px 17px;
+    animation-delay: .16s;
+}
+
+.buyer-timeline-progress-card .buyer-timeline-card-heading {
+    margin-bottom: 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #EEF0EC;
+}
+
+.buyer-timeline-progress-heading-copy {
+    flex: 1;
+}
+
+.buyer-timeline-progress-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 25px;
+    padding: 0 8px;
+    border-radius: 20px;
+    color: var(--primary, #174C32);
+    background: #EDF5EF;
+    font-size: 9px;
+    font-weight: 850;
+}
+
+.buyer-timeline-steps {
+    display: flex;
+    flex-direction: column;
+}
+
+.buyer-timeline-step {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 77px;
+    animation: timelineStepReveal .55s both;
+    animation-delay: calc(.12s + var(--step-index, 0) * .09s);
+}
+
+.buyer-timeline-step:last-child {
+    min-height: 36px;
+}
+
+.buyer-timeline-step-rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.buyer-timeline-step-icon {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    place-items: center;
+    border: 1px solid #E2E7E0;
+    border-radius: 50%;
+    color: #98A198;
+    background: #FFFFFF;
+    transition:
+        color .35s ease,
+        background .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease,
+        transform .35s ease;
+}
+
+.buyer-timeline-step.completed .buyer-timeline-step-icon {
+    color: #FFFFFF;
+    border-color: var(--primary-light, #2E8548);
+    background: var(--primary-light, #2E8548);
+    box-shadow: 0 3px 10px rgba(46, 133, 72, .2);
+    animation: timelineIconPop .5s both;
+}
+
+.buyer-timeline-step.active .buyer-timeline-step-icon {
+    color: var(--cherry, #C83D4D);
+    border-color: rgba(200, 61, 77, .5);
+    background: #FFF4F5;
+    box-shadow: 0 0 0 5px rgba(200, 61, 77, .07);
+    animation: timelinePulse 2s ease-in-out infinite;
+}
+
+.buyer-timeline-step.rejected .buyer-timeline-step-icon {
+    color: #FFFFFF;
+    border-color: var(--cherry, #C83D4D);
+    background: var(--cherry, #C83D4D);
+}
+
+.buyer-timeline-step-line {
+    position: absolute;
+    top: 32px;
+    bottom: -1px;
+    width: 2px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #E8ECE7;
+}
+
+.buyer-timeline-step.completed .buyer-timeline-step-line {
+    background: #C7DDC9;
+}
+
+.buyer-timeline-step.completed .buyer-timeline-step-line::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: var(--primary-light, #2E8548);
+    transform-origin: top;
+    animation: timelineLineFill .75s ease both;
+}
+
+.buyer-timeline-step-content {
+    min-width: 0;
+    padding: 3px 0 18px;
+}
+
+.buyer-timeline-step-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.buyer-timeline-step-title-row h4 {
+    margin: 0;
+    color: var(--text-primary, #202720);
+    font-size: 11px;
+    font-weight: 850;
+    transition: color .25s ease;
+}
+
+.buyer-timeline-step:not(.completed):not(.active) .buyer-timeline-step-title-row h4 {
+    color: #778077;
+}
+
+.buyer-timeline-step-content > p {
+    margin: 5px 0 0;
+    color: var(--text-secondary, #727C72);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.step-tag {
+    padding: 3px 7px;
+    border-radius: 20px;
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: .1px;
+}
+
+.step-tag.done {
+    color: #287344;
+    background: #EAF5EC;
+}
+
+.step-tag.waiting {
+    color: #946914;
+    background: #FFF4DC;
+}
+
+.step-tag.rejected {
+    color: #B52E3D;
+    background: #FBE3E5;
+}
+
+.buyer-timeline-step-action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 11px;
+}
+
+.buyer-timeline-payment-reminder {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary, #727C72);
+    font-size: 9px;
+    font-weight: 650;
+}
+
+.buyer-timeline-payment-reminder svg {
+    color: var(--primary-light, #2E8548);
+}
+
+.buyer-timeline-pay-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 37px;
+    overflow: hidden;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    color: #FFFFFF;
+    background: var(--cherry, #C83D4D);
+    font-size: 10px;
+    font-weight: 850;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(200, 61, 77, .17);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.buyer-timeline-pay-button::before {
+    position: absolute;
+    top: -60%;
+    left: -70%;
+    width: 45%;
+    height: 220%;
+    content: "";
+    background: rgba(255, 255, 255, .2);
+    transform: rotate(25deg);
+    transition: left .55s ease;
+}
+
+.buyer-timeline-pay-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: #AD2F3D;
+    box-shadow: 0 7px 17px rgba(200, 61, 77, .24);
+}
+
+.buyer-timeline-pay-button:hover::before {
+    left: 130%;
+}
+
+.buyer-timeline-pay-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.buyer-timeline-rejected-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 4px;
+    padding: 11px 12px;
+    border: 1px solid #F0D2D5;
+    border-radius: 8px;
+    color: #A93643;
+    background: #FFF6F6;
+    font-size: 10px;
+    line-height: 1.5;
+    animation: timelineFadeIn .4s ease both;
+}
+
+.buyer-timeline-rejected-note svg {
+    flex: 0 0 auto;
+}
+
+/* =========================================
+   DELIVERY + PAYMENT TWO COLUMN
+========================================= */
+
+.buyer-timeline-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 17px;
+}
+
+.buyer-timeline-info-card {
+    min-width: 0;
+    padding: 18px;
+    animation-delay: .27s;
+}
+
+.buyer-timeline-info-card .buyer-timeline-card-heading {
+    margin-bottom: 16px;
+}
+
+.buyer-timeline-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-height: 65px;
+    padding: 11px;
+    border: 1px solid #E6ECE4;
+    border-radius: 9px;
+    background: #F8FAF6;
+    transition: background .3s ease, border-color .3s ease, transform .3s ease;
+}
+
+.buyer-timeline-address:hover {
+    border-color: #C9DCC8;
+    background: #F3F8F1;
+    transform: translateY(-2px);
+}
+
+.buyer-timeline-address-icon {
+    display: grid;
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border-radius: 7px;
+    color: var(--primary-light, #2E8548);
+    background: #EAF3E9;
+}
+
+.buyer-timeline-address-copy {
+    min-width: 0;
+}
+
+.buyer-timeline-address-copy strong {
+    display: block;
+    color: var(--text-primary, #202720);
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.buyer-timeline-address-copy p {
+    margin: 5px 0 0;
+    color: var(--text-secondary, #727C72);
+    font-size: 9px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.buyer-timeline-extra-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 11px;
+}
+
+.buyer-timeline-extra-details > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-secondary, #727C72);
+    font-size: 9px;
+}
+
+.buyer-timeline-extra-details svg {
+    color: var(--primary-light, #2E8548);
+}
+
+/* =========================================
+   PAYMENT INFORMATION
+========================================= */
+
+.buyer-timeline-payment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.payment-detail-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text-secondary, #727C72);
+    font-size: 10px;
+}
+
+.payment-detail-item strong {
+    color: var(--text-primary, #202720);
+    font-size: 10px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.payment-detail-item strong.paid {
+    color: #287344;
+}
+
+.payment-detail-item strong.unpaid {
+    color: #A87519;
+}
+
+.payment-detail-item.total {
+    padding-top: 11px;
+    border-top: 1px solid var(--border, #E5E9E1);
+}
+
+.payment-detail-item.total span {
+    color: var(--text-primary, #202720);
+    font-weight: 850;
+}
+
+.payment-detail-item.total strong {
+    color: var(--primary, #174C32);
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.buyer-timeline-payment-note,
+.buyer-timeline-paid-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 13px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    color: #647266;
+    background: #F1F7F0;
+    font-size: 9px;
+    line-height: 1.55;
+}
+
+.buyer-timeline-payment-note svg,
+.buyer-timeline-paid-note svg {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    color: var(--primary-light, #2E8548);
+}
+
+.buyer-timeline-payment-note.cash {
+    color: #806C3D;
+    background: #F8F5EC;
+}
+
+.buyer-timeline-payment-note.cash svg {
+    color: #9B7A34;
+}
+
+.buyer-timeline-paid-note {
+    color: #287344;
+    background: #EAF5EC;
+}
+
+.buyer-timeline-payment-card-action {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 13px;
+}
+
+/* =========================================
+   ITEMS IN THIS ORDER
+========================================= */
+
+.buyer-timeline-items-card {
+    margin-bottom: 17px;
+    animation-delay: .36s;
+}
+
+.buyer-timeline-items-card .buyer-timeline-card-heading {
+    margin-bottom: 13px;
+}
+
+.buyer-timeline-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.buyer-timeline-product {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 11px 0;
+    border-top: 1px solid #F0F1EE;
+    animation: timelineProductReveal .55s both;
+    animation-delay: calc(.12s + var(--item-index, 0) * .09s);
+    transition: padding .25s ease, background .25s ease;
+}
+
+.buyer-timeline-product:hover {
+    padding-right: 7px;
+    padding-left: 7px;
+    border-radius: 8px;
+    background: #FBFCF9;
+}
+
+.buyer-timeline-product-image {
+    display: grid;
+    flex: 0 0 47px;
+    width: 47px;
+    height: 47px;
+    overflow: hidden;
+    place-items: center;
+    border: 1px solid #EEF0EB;
+    border-radius: 9px;
+    color: var(--primary, #174C32);
+    background: #F5F7F2;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.buyer-timeline-product:hover .buyer-timeline-product-image {
+    transform: scale(1.06) rotate(-2deg);
+    box-shadow: 0 4px 10px rgba(32, 39, 32, .09);
+}
+
+.buyer-timeline-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.buyer-timeline-product-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.buyer-timeline-product-info strong {
+    overflow: hidden;
+    color: var(--text-primary, #202720);
+    font-size: 10px;
+    font-weight: 850;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.buyer-timeline-product-info span {
+    overflow: hidden;
+    color: var(--text-secondary, #727C72);
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.buyer-timeline-product-price {
+    flex: 0 0 auto;
+    color: var(--text-primary, #202720);
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.buyer-timeline-no-items {
+    margin: 0;
+    padding: 14px 0;
+    color: var(--text-secondary, #727C72);
+    font-size: 10px;
+}
+
+.buyer-timeline-items-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border, #E5E9E1);
+}
+
+.buyer-timeline-items-total span {
+    color: var(--text-primary, #202720);
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.buyer-timeline-items-total strong {
+    color: var(--primary, #174C32);
+    font-size: 19px;
+    font-weight: 900;
+}
+
+/* =========================================
+   CHAT WITH FARMER
+========================================= */
+
+.buyer-timeline-help-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    margin-bottom: 15px;
+    border-color: #E5EAE1;
+    background: linear-gradient(110deg, #F8FBF6 0%, #FFFFFF 75%);
+    animation: timelineCardReveal .8s .43s both;
+}
+
+.buyer-timeline-help-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(46, 133, 72, .25);
+    box-shadow: 0 9px 24px rgba(32, 39, 32, .07);
+}
+
+.buyer-timeline-help-icon {
+    display: grid;
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--primary, #174C32);
+    background: #EAF3E9;
+    transition: transform .3s ease;
+}
+
+.buyer-timeline-help-card:hover .buyer-timeline-help-icon {
+    transform: rotate(8deg) scale(1.08);
+}
+
+.buyer-timeline-help-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.buyer-timeline-help-copy h4 {
+    margin: 0;
+    color: var(--text-primary, #202720);
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.buyer-timeline-help-copy p {
+    margin: 4px 0 0;
+    color: var(--text-secondary, #727C72);
+    font-size: 9px;
+    line-height: 1.55;
+}
+
+.buyer-timeline-help-card button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 35px;
+    padding: 0 11px;
+    border: 1px solid rgba(46, 133, 72, .22);
+    border-radius: 8px;
+    color: var(--primary, #174C32);
+    background: #FFFFFF;
+    font-size: 9px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.buyer-timeline-help-card button:hover {
+    color: #FFFFFF;
+    border-color: var(--primary, #174C32);
+    background: var(--primary, #174C32);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(23, 76, 50, .16);
+}
+
+.buyer-timeline-help-card button svg {
+    transition: transform .25s ease;
+}
+
+.buyer-timeline-help-card button:hover svg {
+    transform: translateX(3px);
+}
+
+/* =========================================
+   VIEW ALL ORDERS
+========================================= */
+
+.buyer-timeline-orders-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 43px;
+    padding: 0 15px;
+    border: 1px solid var(--border, #E5E9E1);
+    border-radius: 9px;
+    color: var(--cherry, #C83D4D);
+    background: #FFFFFF;
+    font-size: 10px;
+    font-weight: 850;
+    cursor: pointer;
+    animation: timelineCardReveal .8s .5s both;
+    transition:
+        color .25s ease,
+        border-color .25s ease,
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.buyer-timeline-orders-button:hover {
+    color: #FFFFFF;
+    border-color: var(--cherry, #C83D4D);
+    background: var(--cherry, #C83D4D);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(200, 61, 77, .17);
+}
+
+.buyer-timeline-orders-button svg:last-child {
+    transition: transform .25s ease;
+}
+
+.buyer-timeline-orders-button:hover svg:last-child {
+    transform: translateX(4px);
+}
+
+.buyer-timeline-footer-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 17px;
+    color: #879187;
+    font-size: 9px;
+    animation: timelineFadeIn .8s .6s both;
+}
+
+.buyer-timeline-footer-note svg {
+    color: var(--primary-light, #2E8548);
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.buyer-timeline-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 15px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.6;
+    animation: timelineAlertIn .4s ease both;
+}
+
+.buyer-timeline-alert svg {
+    flex: 0 0 auto;
+    margin-top: 1px;
+}
+
+.buyer-timeline-alert.success {
+    color: #287344;
+    border: 1px solid #CDE6D1;
+    background: #EFF8F0;
+}
+
+.buyer-timeline-alert.error {
+    color: #AD2F3D;
+    border: 1px solid #F0C9CE;
+    background: #FFF2F3;
+}
+
+/* =========================================
+   EMPTY + LOADING
+========================================= */
+
+.buyer-timeline-loading,
+.buyer-timeline-empty {
+    display: flex;
+    min-height: 55vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 30px;
+    text-align: center;
+}
+
+.buyer-timeline-loading {
+    color: var(--primary, #174C32);
+}
+
+.buyer-timeline-loading p {
+    color: var(--text-secondary, #727C72);
+    font-size: 12px;
+}
+
+.buyer-timeline-empty {
+    width: min(430px, calc(100% - 32px));
+    min-height: 350px;
+    margin: 35px auto;
+    border: 1px solid var(--border, #E5E9E1);
+    border-radius: 15px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 25px rgba(32, 39, 32, .05);
+    animation: timelineCardReveal .6s ease both;
+}
+
+.buyer-timeline-empty > svg {
+    color: var(--cherry, #C83D4D);
+}
+
+.buyer-timeline-empty h2 {
+    margin: 0;
+    color: var(--text-primary, #202720);
+    font-size: 20px;
+}
+
+.buyer-timeline-empty p {
+    margin: 0;
+    color: var(--text-secondary, #727C72);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.buyer-timeline-empty button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 39px;
+    margin-top: 7px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 8px;
+    color: #FFFFFF;
+    background: var(--cherry, #C83D4D);
+    font-size: 10px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.buyer-timeline-empty button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(200, 61, 77, .2);
+}
+
+.spin {
+    animation: timelineSpin 1s linear infinite;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes timelineHeadingIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -17px, 0);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+    }
+}
+
+@keyframes timelineSlideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes timelineCardReveal {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0) scale(.985);
+        filter: blur(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes timelineStepReveal {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes timelineProductReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes timelineIconPop {
+    0% {
+        opacity: 0;
+        transform: scale(.65) rotate(-12deg);
+    }
+    70% {
+        transform: scale(1.12) rotate(3deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes timelineLineFill {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes timelinePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 4px rgba(200, 61, 77, .06);
+    }
+    50% {
+        box-shadow: 0 0 0 7px rgba(200, 61, 77, .11);
+    }
+}
+
+@keyframes timelineLeaf {
+    0%, 100% {
+        transform: rotate(0);
+    }
+    50% {
+        transform: rotate(-13deg);
+    }
+}
+
+@keyframes timelineFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes timelineAlertIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes timelineSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+    .buyer-timeline-page {
+        padding: 23px 0 45px;
+    }
+
+    .buyer-timeline-container {
+        width: min(100% - 30px, 560px);
+    }
+
+    .buyer-timeline-back {
+        margin-bottom: 21px;
+    }
+
+    .buyer-timeline-heading {
+        margin-bottom: 19px;
+    }
+
+    .buyer-timeline-heading h1 {
+        font-size: 28px;
+    }
+
+    .buyer-timeline-reference-card {
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .buyer-timeline-reference-icon {
+        flex-basis: 35px;
+        width: 35px;
+        height: 35px;
+    }
+
+    .buyer-timeline-reference-id h3 {
+        font-size: 12px;
+    }
+
+    .buyer-timeline-status-pill {
+        padding: 5px 8px;
+        font-size: 8px;
+    }
+
+    .buyer-timeline-progress-card {
+        padding: 16px 14px 13px;
+    }
+
+    .buyer-timeline-card {
+        padding: 16px;
+    }
+
+    .buyer-timeline-step {
+        grid-template-columns: 31px minmax(0, 1fr);
+        gap: 9px;
+        min-height: 81px;
+    }
+
+    .buyer-timeline-step-icon {
+        width: 29px;
+        height: 29px;
+    }
+
+    .buyer-timeline-step-line {
+        top: 30px;
+    }
+
+    .buyer-timeline-step-content {
+        padding-top: 3px;
+        padding-bottom: 18px;
+    }
+
+    .buyer-timeline-step-title-row h4 {
+        font-size: 10px;
+    }
+
+    .buyer-timeline-step-content > p {
+        font-size: 9px;
+    }
+
+    .buyer-timeline-info-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .buyer-timeline-help-card {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .buyer-timeline-help-copy {
+        flex-basis: calc(100% - 55px);
+    }
+
+    .buyer-timeline-help-card button {
+        margin-left: 51px;
+    }
+}
+
+@media (max-width: 420px) {
+    .buyer-timeline-container {
+        width: calc(100% - 24px);
+    }
+
+    .buyer-timeline-heading h1 {
+        font-size: 25px;
+    }
+
+    .buyer-timeline-reference-card {
+        flex-wrap: wrap;
+    }
+
+    .buyer-timeline-reference-content {
+        flex-basis: calc(100% - 55px);
+    }
+
+    .buyer-timeline-reference-card > .buyer-timeline-status-pill {
+        margin-left: 45px;
+    }
+
+    .buyer-timeline-step-action {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .buyer-timeline-payment-card-action {
+        justify-content: stretch;
+    }
+
+    .buyer-timeline-payment-card-action .buyer-timeline-pay-button {
+        width: 100%;
+    }
+
+    .buyer-timeline-product-image {
+        flex-basis: 41px;
+        width: 41px;
+        height: 41px;
+    }
+
+    .buyer-timeline-product-info strong {
+        font-size: 9px;
+    }
+
+    .buyer-timeline-product-price {
+        font-size: 9px;
+    }
+
+    .buyer-timeline-help-card button {
+        width: calc(100% - 51px);
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .buyer-timeline-page *,
+    .buyer-timeline-page *::before,
+    .buyer-timeline-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

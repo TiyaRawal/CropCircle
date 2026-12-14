@@ -1,65 +1,29 @@
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
     ArrowRight,
     Leaf
 } from "lucide-react";
+import api from "../utils/AxiosConfig";
 import "../Styles/Buyers/Category.css";
-
-const categories = [
-    {
-        name: "Vegetables",
-        subtitle: "Fresh from the soil",
-        image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1100&q=90",
-        position: "center"
-    },
-    {
-        name: "Fruits",
-        subtitle: "Nature's sweetest gifts",
-        image: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1100&q=90",
-        position: "center"
-    },
-    {
-        name: "Grains & Pulses",
-        subtitle: "Goodness in every grain",
-        image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=1100&q=90",
-        position: "center"
-    },
-    {
-        name: "Leafy Greens",
-        subtitle: "Fresh, green & wholesome",
-        image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=1100&q=90",
-        position: "center"
-    },
-    {
-        name: "Dairy Products",
-        subtitle: "Naturally nourishing",
-        image: "https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=1100&q=90",
-        position: "center"
-    },
-    {
-        name: "Herbs & Spices",
-        subtitle: "A touch of freshness",
-        image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1100&q=90",
-        position: "center"
-    },
-    {
-        name: "Dry Fruits",
-        subtitle: "Naturally rich goodness",
-        image: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=1100&q=90",
-        position: "center"
-    },
-    {
-        name: "Seeds",
-        subtitle: "Small seeds, big goodness",
-        image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1100&q=90",
-        position: "center"
-    }
-];
 
 function Category() {
     const sectionRef = useRef(null);
+    const [categories, setCategories] = useState([]);
+
+    useEffect(() => {
+        async function GetCategories() {
+            try {
+                let response = await api.get("/categories");
+                setCategories(response.data.categories.slice(0, 8));
+            } catch (error) {
+                console.log("Error fetching categories:", error);
+            }
+        }
+
+        GetCategories();
+    }, []);
 
     useEffect(() => {
         const section = sectionRef.current;
@@ -93,7 +57,7 @@ function Category() {
         elements.forEach((element) => observer.observe(element));
 
         return () => observer.disconnect();
-    }, []);
+    }, [categories]);
 
     return (
         <section className="category-section" ref={sectionRef}>
@@ -122,7 +86,7 @@ function Category() {
                     {categories.map((category, index) => (
                         <div
                             className={`col-lg-3 col-md-6 col-6 category-column category-reveal-${index % 2 === 0 ? "left" : "right"}`}
-                            key={category.name}
+                            key={category._id || category.name}
                             data-category-reveal="card"
                             style={{
                                 "--category-delay": `${(index % 4) * 130 + (index >= 4 ? 160 : 0)}ms`
@@ -139,7 +103,7 @@ function Category() {
                                         alt={category.name}
                                         className="category-card-image"
                                         style={{
-                                            objectPosition: category.position
+                                            objectPosition: category.position || "center"
                                         }}
                                         loading="lazy"
                                     />

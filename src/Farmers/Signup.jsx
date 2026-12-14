@@ -1,6 +1,6 @@
-
-import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 import {
   Sprout,
   UserRound,
@@ -17,6 +17,9 @@ import {
 import "../Styles/Farmers/Signup.css";
 
 const FarmerSignup = () => {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+
   useEffect(() => {
     if (window.AOS) {
       window.AOS.init({
@@ -28,10 +31,66 @@ const FarmerSignup = () => {
     }
   }, []);
 
+  const handleSignup = async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    const fullName = formData.get("fullName");
+    const farmName = formData.get("farmName");
+    const email = formData.get("email");
+    const mobileNumber = formData.get("mobileNumber");
+    const city = formData.get("city");
+    const state = formData.get("state");
+    const password = formData.get("password");
+    const confirmPassword = formData.get("confirmPassword");
+
+    if (password !== confirmPassword) {
+      alert("Password and Confirm Password do not match.");
+      return;
+    }
+
+    if (password.length < 8) {
+      alert("Password must be at least 8 characters long.");
+      return;
+    }
+
+    const farmerData = {
+      fullName,
+      farmName,
+      email,
+      mobileNumber,
+      city,
+      state,
+      password
+    };
+
+    try {
+      setLoading(true);
+
+      const response = await axios.post(
+        "http://localhost:5000/farmers/signup",
+        farmerData
+      );
+
+      if (response.data.success) {
+        alert(response.data.message);
+        e.target.reset();
+        navigate("/login");
+      }
+    } catch (error) {
+      alert(
+        error.response?.data?.message ||
+        "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="farmer-signup-page">
       <div className="farmer-signup-container row g-0">
-
         <div className="signup-left col-12 col-lg-5">
           <div className="signup-brand" data-aos="fade-down">
             <div className="signup-brand-icon">
@@ -97,7 +156,7 @@ const FarmerSignup = () => {
             <p>Start your journey with the CropCircle community.</p>
           </div>
 
-          <form>
+          <form onSubmit={handleSignup}>
             <div
               className="signup-input-group"
               data-aos="fade-up"
@@ -280,12 +339,13 @@ const FarmerSignup = () => {
             </div>
 
             <button
-              type="button"
+              type="submit"
               className="signup-submit-button"
               data-aos="fade-up"
               data-aos-delay="400"
+              disabled={loading}
             >
-              Create Farmer Account
+              {loading ? "Creating Account..." : "Create Farmer Account"}
               <ArrowRight size={19} />
             </button>
           </form>
@@ -308,7 +368,6 @@ const FarmerSignup = () => {
             farms and buyers.
           </div>
         </div>
-
       </div>
     </div>
   );

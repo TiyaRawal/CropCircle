@@ -1,12 +1,14 @@
 
-import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 import {
     Sprout,
     Leaf,
     Mail,
     LockKeyhole,
     Eye,
+    EyeOff,
     ArrowRight,
     CheckCircle2
 } from "lucide-react";
@@ -14,6 +16,10 @@ import {
 import "../Styles/Farmers/Login.css";
 
 const FarmerLogin = () => {
+    const navigate = useNavigate();
+    const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
+
     useEffect(() => {
         if (window.AOS) {
             window.AOS.init({
@@ -24,6 +30,48 @@ const FarmerLogin = () => {
             });
         }
     }, []);
+
+    const handleLogin = async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(e.currentTarget);
+
+        const email = formData.get("email");
+        const password = formData.get("password");
+
+        const farmerData = {
+            email,
+            password
+        };
+
+        try {
+            setLoading(true);
+
+            const response = await axios.post(
+                "http://localhost:5000/farmers/login",
+                farmerData
+            );
+
+            if (response.data.success) {
+                localStorage.setItem("farmerToken", response.data.token);
+                localStorage.setItem(
+                    "farmerData",
+                    JSON.stringify(response.data.farmer)
+                );
+
+                alert(response.data.message);
+                navigate("/farmerdashboard");
+            }
+
+        } catch (error) {
+            alert(
+                error.response?.data?.message ||
+                "Something went wrong. Please try again."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <div className="farmer-login-page">
@@ -101,7 +149,7 @@ const FarmerLogin = () => {
                         </p>
                     </div>
 
-                    <form>
+                    <form onSubmit={handleLogin}>
                         <div
                             className="login-input-group"
                             data-aos="fade-up"
@@ -135,13 +183,28 @@ const FarmerLogin = () => {
                             <div className="login-input-wrapper">
                                 <LockKeyhole size={18} />
                                 <input
-                                    type="password"
+                                    type={showPassword ? "text" : "password"}
                                     name="password"
                                     placeholder="Enter your password"
                                     autoComplete="current-password"
                                     required
                                 />
-                                <Eye className="login-eye-icon" size={18} />
+
+                                {showPassword ? (
+                                    <EyeOff
+                                        className="login-eye-icon"
+                                        size={18}
+                                        onClick={() => setShowPassword(false)}
+                                        style={{ cursor: "pointer" }}
+                                    />
+                                ) : (
+                                    <Eye
+                                        className="login-eye-icon"
+                                        size={18}
+                                        onClick={() => setShowPassword(true)}
+                                        style={{ cursor: "pointer" }}
+                                    />
+                                )}
                             </div>
                         </div>
 
@@ -161,12 +224,13 @@ const FarmerLogin = () => {
                         </div>
 
                         <button
-                            type="button"
+                            type="submit"
                             className="login-submit-button"
                             data-aos="fade-up"
                             data-aos-delay="400"
+                            disabled={loading}
                         >
-                            Login to Your Account
+                            {loading ? "Logging in..." : "Login to Your Account"}
                             <ArrowRight size={19} />
                         </button>
                     </form>

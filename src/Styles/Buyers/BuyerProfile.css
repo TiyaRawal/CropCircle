@@ -1,0 +1,1624 @@
+/* Main page */
+.buyer-profile-page {
+    min-height: 100vh;
+    padding: 30px 22px 70px;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+.buyer-profile-container {
+    width: min(1160px, 100%);
+    margin: 0 auto;
+}
+
+.buyer-profile-page button,
+.buyer-profile-page input,
+.buyer-profile-page select {
+    font-family: inherit;
+}
+
+.buyer-profile-page button {
+    cursor: pointer;
+}
+
+.buyer-profile-page button:focus-visible,
+.buyer-profile-page input:focus-visible,
+.buyer-profile-page select:focus-visible {
+    outline: 3px solid var(--cherry-light);
+    outline-offset: 2px;
+}
+
+/* Breadcrumb */
+.buyer-profile-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 19px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    animation: profileSlideRight .6s ease both;
+}
+
+.buyer-profile-breadcrumb svg {
+    color: var(--secondary);
+}
+
+.buyer-profile-breadcrumb strong {
+    color: var(--cherry);
+    font-weight: 800;
+}
+
+/* Compact welcome banner */
+.buyer-profile-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.5fr .75fr;
+    min-height: 172px;
+    overflow: hidden;
+    margin-bottom: 17px;
+    border: 1px solid rgba(200, 61, 77, .15);
+    border-radius: 14px;
+    background: var(--blush);
+    box-shadow: 0 10px 28px rgba(75, 43, 43, .07);
+    animation: profileHeaderReveal .75s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes profileHeaderReveal {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.buyer-profile-header-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 27px 39px;
+    background: linear-gradient(112deg, var(--cherry), var(--cherry-light));
+    color: white;
+}
+
+.buyer-profile-header-topline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 11px;
+    color: #fff0d5;
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.6px;
+    animation: profileSlideRight .7s .1s both;
+}
+
+.buyer-profile-header-mark {
+    width: 22px;
+    height: 2px;
+    border-radius: 3px;
+    background: var(--yellow);
+}
+
+.buyer-profile-header-main h1 {
+    margin: 0;
+    color: white;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(27px, 3.3vw, 37px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.6px;
+    animation: profileTextReveal .7s .12s both;
+}
+
+.buyer-profile-header-main h1 em {
+    color: #ffe4ae;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.buyer-profile-header-main > p {
+    margin: 9px 0 0;
+    color: rgba(255, 255, 255, .85);
+    font-size: 10px;
+    line-height: 1.6;
+    animation: profileTextReveal .7s .22s both;
+}
+
+@keyframes profileTextReveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.buyer-profile-header-panel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 24px 27px;
+    border-left: 1px solid rgba(200, 61, 77, .12);
+    background: linear-gradient(145deg, var(--surface), var(--blush));
+    animation: profilePanelReveal .8s .12s both;
+}
+
+@keyframes profilePanelReveal {
+    from { opacity: 0; transform: translateX(18px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.buyer-profile-avatar {
+    display: grid;
+    width: 53px;
+    height: 53px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--cherry);
+    box-shadow: 0 6px 16px rgba(200, 61, 77, .09);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.buyer-profile-avatar:hover {
+    transform: translateY(-4px) rotate(-5deg);
+    box-shadow: 0 11px 20px rgba(200, 61, 77, .15);
+}
+
+.buyer-profile-header-user {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.buyer-profile-member-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 7px;
+    font-weight: 850;
+    letter-spacing: .7px;
+}
+
+.buyer-profile-header-panel h2 {
+    max-width: 100%;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--text-primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+}
+
+.buyer-profile-header-email {
+    overflow-wrap: anywhere;
+    color: var(--text-secondary);
+    font-size: 9px;
+}
+
+.buyer-profile-header-bottom-line {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--yellow), var(--cherry-light), var(--primary-light), var(--yellow));
+    background-size: 200% 100%;
+    animation: profileGradientMove 5s linear infinite;
+}
+
+@keyframes profileGradientMove {
+    to { background-position: 200% 0; }
+}
+
+/* Profile completion - only section below banner */
+.buyer-profile-completion {
+    margin-bottom: 34px;
+    padding: 19px 22px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 6px 20px rgba(40, 48, 37, .045);
+    animation: profileCompletionReveal .7s .1s both;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.buyer-profile-completion:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(40, 48, 37, .08);
+}
+
+@keyframes profileCompletionReveal {
+    from { opacity: 0; transform: translateY(13px) scale(.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.buyer-profile-completion-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 13px;
+}
+
+.buyer-profile-completion-top > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.buyer-profile-completion-label {
+    color: var(--cherry);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.4px;
+}
+
+.buyer-profile-completion-top h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.buyer-profile-completion-percent {
+    color: var(--cherry);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: 700;
+    animation: profilePercentPop .65s .3s both;
+}
+
+@keyframes profilePercentPop {
+    from { opacity: 0; transform: scale(.7) rotate(-8deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.buyer-profile-progress-track {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--soft-gray);
+}
+
+.buyer-profile-progress-fill {
+    display: block;
+    height: 100%;
+    min-width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--cherry), var(--cherry-light), var(--yellow));
+    box-shadow: 0 2px 8px rgba(200, 61, 77, .2);
+    transition: width .8s cubic-bezier(.2, .7, .2, 1);
+    animation: profileProgressGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes profileProgressGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.12); }
+}
+
+.buyer-profile-completion-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 9px;
+    color: var(--text-secondary);
+    font-size: 8px;
+}
+
+.buyer-profile-completion-bottom span:last-child {
+    color: var(--primary-light);
+    font-weight: 800;
+}
+
+/* Main heading */
+.buyer-profile-content-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.buyer-profile-content-heading > div:first-child > span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--cherry);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+}
+
+.buyer-profile-content-heading h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.buyer-profile-content-heading p {
+    margin: 7px 0 0;
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.buyer-profile-content-heading-decoration {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-bottom: 5px;
+}
+
+.buyer-profile-content-heading-decoration span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cherry);
+    animation: profileDotBounce 1.5s ease-in-out infinite;
+}
+
+.buyer-profile-content-heading-decoration span:nth-child(2) {
+    background: var(--yellow);
+    animation-delay: .15s;
+}
+
+.buyer-profile-content-heading-decoration span:nth-child(3) {
+    background: var(--secondary);
+    animation-delay: .3s;
+}
+
+@keyframes profileDotBounce {
+    0%, 100% { transform: translateY(0); opacity: .55; }
+    50% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Layout */
+.buyer-profile-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    align-items: start;
+    gap: 19px;
+}
+
+.buyer-profile-sidebar {
+    position: sticky;
+    top: 22px;
+    padding: 18px 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    box-shadow: 0 6px 20px rgba(40, 48, 37, .035);
+    animation: profileSlideRight .7s .12s both;
+}
+
+.buyer-profile-sidebar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 7px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.buyer-profile-sidebar-heading span {
+    color: var(--text-secondary);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+}
+
+.buyer-profile-sidebar-heading small {
+    color: var(--secondary);
+    font-size: 8px;
+    font-weight: 750;
+}
+
+.buyer-profile-sidebar > button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    margin-top: 9px;
+    padding: 11px 9px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-secondary);
+    text-align: left;
+    transition: background .25s ease, border-color .25s ease, transform .25s ease, color .25s ease;
+}
+
+.buyer-profile-sidebar > button:hover {
+    transform: translateX(4px);
+    background: var(--blush);
+    color: var(--cherry);
+}
+
+.buyer-profile-sidebar > button.active {
+    border-color: var(--cherry-light);
+    background: var(--blush);
+    color: var(--cherry);
+}
+
+.buyer-profile-sidebar-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--blush);
+    color: var(--cherry);
+    transition: transform .25s ease;
+}
+
+.buyer-profile-sidebar-icon.address {
+    background: #fff5df;
+    color: #a27a31;
+}
+
+.buyer-profile-sidebar > button:hover .buyer-profile-sidebar-icon {
+    transform: rotate(-7deg) scale(1.06);
+}
+
+.buyer-profile-sidebar > button > span:nth-child(2) {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.buyer-profile-sidebar > button strong {
+    color: inherit;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.buyer-profile-sidebar > button small {
+    color: var(--text-secondary);
+    font-size: 8px;
+}
+
+.buyer-profile-sidebar > button > svg {
+    color: var(--cherry-light);
+    transition: transform .25s ease;
+}
+
+.buyer-profile-sidebar > button:hover > svg {
+    transform: translateX(3px);
+}
+
+.buyer-profile-sidebar-note {
+    margin-top: 22px;
+    padding: 14px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: linear-gradient(145deg, var(--soft-gray), var(--background));
+}
+
+.buyer-profile-sidebar-note > div {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 10px;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--primary-light);
+}
+
+.buyer-profile-sidebar-note strong {
+    color: var(--primary);
+    font-size: 10px;
+}
+
+.buyer-profile-sidebar-note p {
+    margin: 6px 0 0;
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+.buyer-profile-main-content {
+    min-width: 0;
+}
+
+/* Cards */
+.buyer-profile-section-card {
+    margin-bottom: 17px;
+    padding: 25px 25px 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    box-shadow: 0 6px 20px rgba(40, 48, 37, .035);
+    scroll-margin-top: 25px;
+    transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+
+.buyer-profile-section-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--cherry-light);
+    box-shadow: 0 13px 28px rgba(40, 48, 37, .065);
+}
+
+.buyer-profile-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.buyer-profile-section-title-icon {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 11px;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.buyer-profile-section-card:hover .buyer-profile-section-title-icon {
+    transform: rotate(-7deg) scale(1.07);
+    box-shadow: 0 5px 13px rgba(60, 40, 30, .07);
+}
+
+.buyer-profile-section-title-icon.red {
+    background: var(--blush);
+    color: var(--cherry);
+}
+
+.buyer-profile-section-title-icon.blush {
+    background: var(--blush);
+    color: var(--cherry);
+}
+
+.buyer-profile-section-title-icon.yellow {
+    background: #fff5df;
+    color: #a47b2c;
+}
+
+.buyer-profile-section-title > div:nth-child(2) {
+    min-width: 0;
+}
+
+.buyer-profile-section-title > div:nth-child(2) > span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--cherry);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+}
+
+.buyer-profile-section-title h3 {
+    margin: 0 0 4px;
+    color: var(--text-primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+}
+
+.buyer-profile-section-title p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.buyer-profile-required-label,
+.buyer-profile-optional-label {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--cherry);
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.buyer-profile-optional-label {
+    color: var(--text-secondary);
+}
+
+/* Form fields */
+.buyer-profile-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 16px;
+}
+
+.buyer-profile-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+    animation: profileFieldReveal .55s both;
+}
+
+.buyer-profile-field:nth-child(2) { animation-delay: .06s; }
+.buyer-profile-field:nth-child(3) { animation-delay: .12s; }
+.buyer-profile-field:nth-child(4) { animation-delay: .18s; }
+
+@keyframes profileFieldReveal {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.buyer-profile-field.full {
+    grid-column: 1 / -1;
+}
+
+.buyer-profile-field label {
+    color: var(--text-primary);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.buyer-profile-field label b {
+    color: var(--cherry);
+}
+
+.buyer-profile-field label span {
+    margin-left: 5px;
+    color: var(--text-secondary);
+    font-size: 7px;
+    font-weight: 850;
+    letter-spacing: .6px;
+}
+
+.buyer-profile-input-wrap {
+    position: relative;
+}
+
+.buyer-profile-input-wrap > svg {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    z-index: 1;
+    color: var(--text-secondary);
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: color .25s ease, transform .25s ease;
+}
+
+.buyer-profile-input-wrap:focus-within > svg {
+    color: var(--cherry);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.buyer-profile-field input,
+.buyer-profile-field select {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: var(--background);
+    color: var(--text-primary);
+    font-size: 10px;
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease, transform .25s ease;
+}
+
+.buyer-profile-input-wrap input,
+.buyer-profile-input-wrap select {
+    padding-left: 39px;
+}
+
+.buyer-profile-field input::placeholder {
+    color: var(--text-secondary);
+    font-size: 9px;
+    opacity: .7;
+}
+
+.buyer-profile-field input:focus,
+.buyer-profile-field select:focus {
+    border-color: var(--cherry-light);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(200, 61, 77, .09);
+}
+
+.buyer-profile-field input:hover,
+.buyer-profile-field select:hover {
+    border-color: var(--secondary);
+}
+
+.buyer-profile-hint {
+    color: var(--text-secondary);
+    font-size: 8px;
+    line-height: 1.5;
+}
+
+.buyer-profile-card-separator {
+    height: 1px;
+    margin: 25px 0 23px;
+    background: linear-gradient(90deg, var(--cherry-light), var(--border) 70%, transparent);
+}
+
+/* Business note */
+.buyer-profile-business-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 20px;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--yellow);
+    border-radius: 8px;
+    background: #fffaf0;
+    color: var(--text-secondary);
+    transition: transform .25s ease, background .25s ease;
+}
+
+.buyer-profile-business-tip:hover {
+    transform: translateX(3px);
+    background: #fff6e7;
+}
+
+.buyer-profile-business-tip > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #b88a42;
+}
+
+.buyer-profile-business-tip p {
+    margin: 0;
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+.buyer-profile-business-tip strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-primary);
+    font-size: 10px;
+}
+
+/* Save button */
+.buyer-profile-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+    margin-top: 23px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.buyer-profile-success-message {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--success);
+    font-size: 9px;
+    font-weight: 750;
+    animation: profileFadeIn .35s ease both;
+}
+
+@keyframes profileFadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.buyer-profile-primary-btn {
+    display: inline-flex;
+    min-height: 41px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 16px;
+    border: 1px solid var(--cherry);
+    border-radius: 8px;
+    background: var(--cherry);
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    box-shadow: 0 5px 13px rgba(200, 61, 77, .15);
+    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.buyer-profile-primary-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    background: var(--primary);
+    box-shadow: 0 9px 18px rgba(23, 76, 50, .17);
+}
+
+.buyer-profile-primary-btn:active {
+    transform: translateY(-1px) scale(.98);
+}
+
+/* Address section */
+.buyer-profile-address-title {
+    margin-bottom: 22px;
+}
+
+.buyer-profile-add-address-btn {
+    display: inline-flex;
+    min-height: 37px;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    padding: 0 12px;
+    border: 1px solid var(--cherry-light);
+    border-radius: 8px;
+    background: var(--blush);
+    color: var(--cherry);
+    font-size: 9px;
+    font-weight: 800;
+    transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+}
+
+.buyer-profile-add-address-btn:hover {
+    transform: translateY(-2px);
+    background: var(--cherry);
+    color: white;
+    box-shadow: 0 6px 13px rgba(200, 61, 77, .15);
+}
+
+.buyer-profile-address-message {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: -7px 0 15px;
+    padding: 10px 12px;
+    border: 1px solid var(--sage);
+    border-radius: 8px;
+    background: var(--soft-gray);
+    color: var(--success);
+    font-size: 9px;
+    font-weight: 750;
+    animation: profileFadeIn .3s ease both;
+}
+
+.buyer-profile-address-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.buyer-profile-address-item {
+    position: relative;
+    min-width: 0;
+    padding: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+.buyer-profile-address-item::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: var(--sage);
+    content: "";
+    transition: background .3s ease;
+}
+
+.buyer-profile-address-item.is-default::before {
+    background: linear-gradient(90deg, var(--cherry), var(--yellow), var(--primary-light));
+}
+
+.buyer-profile-address-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--cherry-light);
+    background: var(--surface);
+    box-shadow: 0 12px 23px rgba(40, 48, 37, .085);
+}
+
+.buyer-profile-address-item-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.buyer-profile-address-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--blush);
+    color: var(--cherry);
+    transition: transform .3s ease, background .3s ease;
+}
+
+.buyer-profile-address-item:hover .buyer-profile-address-icon {
+    transform: rotate(-7deg) scale(1.08);
+    background: var(--cherry-light);
+    color: white;
+}
+
+.buyer-profile-address-type {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.buyer-profile-address-type strong {
+    color: var(--text-primary);
+    font-size: 11px;
+}
+
+.buyer-profile-address-type > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    background: var(--soft-gray);
+    color: var(--primary);
+    font-size: 7px;
+    font-weight: 850;
+    letter-spacing: .4px;
+}
+
+.buyer-profile-address-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.buyer-profile-address-actions button {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.buyer-profile-address-actions button:first-child:hover {
+    transform: translateY(-2px);
+    border-color: var(--cherry-light);
+    background: var(--blush);
+    color: var(--cherry);
+}
+
+.buyer-profile-address-actions button:last-child:hover {
+    transform: translateY(-2px);
+    border-color: var(--cherry-light);
+    background: var(--blush);
+    color: var(--cherry);
+}
+
+.buyer-profile-address-item h4 {
+    margin: 0 0 7px;
+    color: var(--text-primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.buyer-profile-address-text {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.buyer-profile-address-landmark {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 7px 0 0;
+    color: var(--ocean);
+    font-size: 8px;
+}
+
+.buyer-profile-address-details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid var(--border);
+}
+
+.buyer-profile-address-details span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-secondary);
+    font-size: 8px;
+    overflow-wrap: anywhere;
+}
+
+.buyer-profile-address-details svg {
+    flex-shrink: 0;
+    color: var(--cherry);
+}
+
+.buyer-profile-address-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 13px;
+}
+
+.buyer-profile-default-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--success);
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.buyer-profile-make-default {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cherry);
+    font-size: 8px;
+    font-weight: 800;
+    transition: gap .2s ease;
+}
+
+.buyer-profile-make-default:hover {
+    gap: 10px;
+}
+
+/* Empty address */
+.buyer-profile-empty-address {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px 26px;
+    border: 1px dashed var(--cherry-light);
+    border-radius: 10px;
+    background: linear-gradient(145deg, var(--background), var(--blush));
+    text-align: center;
+    animation: profileFadeIn .6s ease both;
+}
+
+.buyer-profile-empty-icon {
+    display: grid;
+    width: 61px;
+    height: 61px;
+    margin-bottom: 14px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    color: var(--cherry);
+    box-shadow: 0 8px 19px rgba(200, 61, 77, .07);
+    animation: profileEmptyFloat 3s ease-in-out infinite;
+}
+
+@keyframes profileEmptyFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.buyer-profile-empty-address > span {
+    color: var(--cherry);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.buyer-profile-empty-address h4 {
+    margin: 8px 0 5px;
+    color: var(--text-primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+}
+
+.buyer-profile-empty-address p {
+    max-width: 380px;
+    margin: 0 0 16px;
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.buyer-profile-empty-address button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border: 1px solid var(--cherry);
+    border-radius: 8px;
+    background: var(--cherry);
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.buyer-profile-empty-address button:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    background: var(--primary);
+    box-shadow: 0 7px 15px rgba(23, 76, 50, .17);
+}
+
+/* Address form */
+.buyer-profile-address-form {
+    margin-top: 21px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: linear-gradient(145deg, var(--background), var(--blush));
+    animation: profileFormReveal .4s ease both;
+}
+
+@keyframes profileFormReveal {
+    from { opacity: 0; transform: translateY(13px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.buyer-profile-address-form-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 20px;
+}
+
+.buyer-profile-form-icon {
+    display: grid;
+    width: 41px;
+    height: 41px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--blush);
+    color: var(--cherry);
+}
+
+.buyer-profile-address-form-head > div:nth-child(2) {
+    flex: 1;
+}
+
+.buyer-profile-address-form-head > div:nth-child(2) > span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--cherry);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+}
+
+.buyer-profile-address-form-head h4 {
+    margin: 0 0 3px;
+    color: var(--text-primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+}
+
+.buyer-profile-address-form-head p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 9px;
+}
+
+.buyer-profile-close-form {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    transition: transform .2s ease, color .2s ease, background .2s ease;
+}
+
+.buyer-profile-close-form:hover {
+    transform: rotate(90deg);
+    background: var(--cherry);
+    color: white;
+}
+
+.buyer-profile-default-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 18px;
+    color: var(--text-primary);
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.buyer-profile-default-checkbox input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.buyer-profile-checkmark {
+    display: grid;
+    width: 17px;
+    height: 17px;
+    place-items: center;
+    border: 1px solid var(--cherry-light);
+    border-radius: 4px;
+    background: var(--surface);
+    color: transparent;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.buyer-profile-default-checkbox input:checked + .buyer-profile-checkmark {
+    border-color: var(--cherry);
+    background: var(--cherry);
+    color: white;
+}
+
+.buyer-profile-address-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.buyer-profile-cancel-btn {
+    min-height: 41px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 9px;
+    font-weight: 750;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.buyer-profile-cancel-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--cherry-light);
+    background: var(--blush);
+    color: var(--cherry);
+}
+
+/* Bottom note */
+.buyer-profile-bottom-note {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 9px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--soft-gray);
+    animation: profileFadeIn .8s ease both;
+}
+
+.buyer-profile-bottom-note-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--primary-light);
+}
+
+.buyer-profile-bottom-note p {
+    flex: 1;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 8px;
+    line-height: 1.7;
+}
+
+.buyer-profile-bottom-note p strong {
+    display: block;
+    color: var(--primary);
+    font-size: 9px;
+}
+
+.buyer-profile-bottom-note > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--cherry);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.buyer-profile-bottom-note > span svg {
+    color: var(--secondary);
+}
+
+/* Shared animations */
+@keyframes profileSlideRight {
+    from { opacity: 0; transform: translateX(-15px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .buyer-profile-header {
+        grid-template-columns: 1.2fr .8fr;
+    }
+
+    .buyer-profile-header-main {
+        padding: 25px 28px;
+    }
+
+    .buyer-profile-header-panel {
+        padding: 20px;
+    }
+
+    .buyer-profile-layout {
+        grid-template-columns: 205px minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .buyer-profile-section-card {
+        padding: 21px 19px;
+    }
+}
+
+@media (max-width: 700px) {
+    .buyer-profile-page {
+        padding: 22px 14px 50px;
+    }
+
+    .buyer-profile-header {
+        grid-template-columns: 1fr;
+    }
+
+    .buyer-profile-header-main {
+        min-height: 145px;
+        padding: 24px 25px;
+    }
+
+    .buyer-profile-header-main h1 {
+        font-size: 30px;
+    }
+
+    .buyer-profile-header-panel {
+        padding: 16px 25px;
+        border-top: 1px solid var(--border);
+        border-left: 0;
+    }
+
+    .buyer-profile-completion {
+        padding: 17px;
+    }
+
+    .buyer-profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .buyer-profile-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        padding: 12px;
+    }
+
+    .buyer-profile-sidebar-heading,
+    .buyer-profile-sidebar-note {
+        grid-column: 1 / -1;
+    }
+
+    .buyer-profile-sidebar > button {
+        margin-top: 5px;
+    }
+
+    .buyer-profile-sidebar-note {
+        display: none;
+    }
+
+    .buyer-profile-section-card {
+        padding: 20px 17px;
+    }
+
+    .buyer-profile-address-list {
+        grid-template-columns: 1fr;
+    }
+
+    .buyer-profile-content-heading h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 480px) {
+    .buyer-profile-header-main {
+        padding: 22px 20px;
+    }
+
+    .buyer-profile-header-main h1 {
+        font-size: 27px;
+    }
+
+    .buyer-profile-header-panel {
+        padding: 15px 20px;
+    }
+
+    .buyer-profile-completion-top h2 {
+        font-size: 13px;
+    }
+
+    .buyer-profile-completion-percent {
+        font-size: 24px;
+    }
+
+    .buyer-profile-content-heading h2 {
+        font-size: 21px;
+    }
+
+    .buyer-profile-content-heading p {
+        max-width: 280px;
+        line-height: 1.6;
+    }
+
+    .buyer-profile-content-heading-decoration {
+        display: none;
+    }
+
+    .buyer-profile-section-title {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .buyer-profile-section-title h3 {
+        font-size: 17px;
+    }
+
+    .buyer-profile-required-label,
+    .buyer-profile-optional-label {
+        margin-left: auto;
+    }
+
+    .buyer-profile-fields {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .buyer-profile-field.full {
+        grid-column: auto;
+    }
+
+    .buyer-profile-address-title {
+        align-items: flex-start;
+    }
+
+    .buyer-profile-add-address-btn {
+        min-height: 34px;
+        padding: 0 9px;
+        font-size: 8px;
+    }
+
+    .buyer-profile-form-footer {
+        align-items: flex-end;
+        flex-direction: column;
+    }
+
+    .buyer-profile-success-message {
+        align-self: flex-start;
+    }
+
+    .buyer-profile-address-form {
+        padding: 15px;
+    }
+
+    .buyer-profile-address-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .buyer-profile-bottom-note {
+        align-items: flex-start;
+    }
+
+    .buyer-profile-bottom-note > span {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .buyer-profile-page *,
+    .buyer-profile-page *::before,
+    .buyer-profile-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* =========================================================
+   CROP CIRCLE – PROFILE MOTION & FINAL SAVE PLACEMENT
+   Uses existing Buyer colorTheme.css variables and AOS CDN.
+========================================================= */
+.buyer-profile-final-save {
+    width: 100%;
+    margin: 24px 0 18px;
+    padding: 18px 0 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    border-top: 1px solid var(--border);
+}
+.buyer-profile-final-save .buyer-profile-primary-btn {
+    min-width: 178px;
+    min-height: 48px;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(200, 61, 77, .16);
+}
+.buyer-profile-final-save .buyer-profile-primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 24px rgba(200, 61, 77, .23);
+}
+.buyer-profile-section-card,
+.buyer-profile-sidebar-card,
+.buyer-profile-address-card,
+.buyer-profile-address-form,
+.buyer-profile-business-tip,
+.buyer-profile-bottom-note,
+.buyer-profile-header-panel {
+    transition: transform .38s cubic-bezier(.22,1,.36,1),
+                box-shadow .38s ease, border-color .3s ease, background .3s ease;
+}
+.buyer-profile-section-card:hover,
+.buyer-profile-address-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(32,39,32,.075);
+}
+.buyer-profile-sidebar-card:hover,
+.buyer-profile-header-panel:hover,
+.buyer-profile-business-tip:hover {
+    transform: translateY(-3px);
+}
+.buyer-profile-page .buyer-profile-form-grid > *,
+.buyer-profile-page .buyer-profile-address-form-grid > *,
+.buyer-profile-page .buyer-profile-section-card > * {
+    animation: buyerContentReveal .65s cubic-bezier(.2,.75,.25,1) both;
+}
+.buyer-profile-page input,
+.buyer-profile-page select,
+.buyer-profile-page textarea {
+    transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease, background .25s ease;
+}
+.buyer-profile-page input:focus,
+.buyer-profile-page select:focus,
+.buyer-profile-page textarea:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 4px rgba(200,61,77,.09);
+}
+.buyer-profile-page button {
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+.buyer-profile-page button:active { transform: scale(.97); }
+@keyframes buyerContentReveal {
+    from { opacity: 0; transform: translateY(14px) scale(.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 700px) {
+    .buyer-profile-final-save {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .buyer-profile-final-save .buyer-profile-primary-btn { width: 100%; }
+}

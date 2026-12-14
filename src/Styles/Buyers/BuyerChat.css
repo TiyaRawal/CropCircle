@@ -1,0 +1,948 @@
+
+.buyer-chat-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: flex-end;
+    background: rgba(24, 35, 27, 0.38);
+    backdrop-filter: blur(3px);
+    animation: buyerChatOverlayIn 0.25s ease forwards;
+}
+
+.buyer-chat-drawer {
+    width: min(900px, 88vw);
+    height: 100%;
+    background: #fffdf8;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -15px 0 55px rgba(24, 50, 30, 0.16);
+    animation: buyerChatSlideIn 0.38s cubic-bezier(.22, 1, .36, 1);
+    overflow: hidden;
+}
+
+/* Top Header */
+
+.buyer-chat-topbar {
+    min-height: 76px;
+    padding: 0 25px;
+    background: #fff;
+    border-bottom: 1px solid #e9ece5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.buyer-chat-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.buyer-chat-brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: #f7ebed;
+    color: #c83d4d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.buyer-chat-brand h2 {
+    margin: 0;
+    color: #202720;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+}
+
+.buyer-chat-brand span {
+    display: block;
+    margin-top: 3px;
+    color: #858d83;
+    font-size: 11px;
+}
+
+.buyer-chat-close {
+    width: 37px;
+    height: 37px;
+    border: 1px solid #e9ece5;
+    border-radius: 10px;
+    background: #fff;
+    color: #667064;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.buyer-chat-close:hover {
+    background: #f7ebed;
+    color: #c83d4d;
+    border-color: #e8c2c7;
+    transform: rotate(90deg);
+}
+
+/* Main Layout */
+
+.buyer-chat-layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Sidebar */
+
+.buyer-chat-sidebar {
+    width: 320px;
+    min-width: 320px;
+    background: #fff;
+    border-right: 1px solid #e9ece5;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.buyer-chat-sidebar-heading {
+    padding: 25px 20px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.buyer-chat-sidebar-heading h3 {
+    font-size: 20px;
+    font-weight: 750;
+    color: #202720;
+    margin: 0;
+}
+
+.buyer-chat-sidebar-heading p {
+    color: #8a9288;
+    font-size: 11px;
+    margin: 5px 0 0;
+}
+
+.buyer-chat-total {
+    min-width: 27px;
+    height: 27px;
+    border-radius: 9px;
+    background: #f7ebed;
+    color: #c83d4d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.buyer-chat-search {
+    margin: 0 17px 16px;
+    height: 42px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #e8ebe4;
+    border-radius: 10px;
+    color: #8d968a;
+    background: #fff;
+    transition: 0.25s ease;
+}
+
+.buyer-chat-search:focus-within {
+    border-color: #c83d4d;
+    box-shadow: 0 0 0 3px rgba(200, 61, 77, 0.08);
+}
+
+.buyer-chat-search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    min-width: 0;
+    font-size: 11px;
+    color: #303a30;
+    background: transparent;
+}
+
+.buyer-chat-search input::placeholder {
+    color: #a0a79e;
+}
+
+.buyer-chat-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 10px 12px;
+}
+
+.buyer-chat-list::-webkit-scrollbar,
+.buyer-chat-messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+.buyer-chat-list::-webkit-scrollbar-thumb,
+.buyer-chat-messages::-webkit-scrollbar-thumb {
+    background: #dce3d8;
+    border-radius: 10px;
+}
+
+.buyer-chat-list-item {
+    width: 100%;
+    padding: 14px 10px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.25s ease;
+    margin-bottom: 3px;
+}
+
+.buyer-chat-list-item:hover {
+    background: #faf7f4;
+}
+
+.buyer-chat-list-item.active {
+    background: #f7ebed;
+}
+
+.buyer-chat-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.buyer-chat-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #e5efdf, #c8ddbd);
+    color: #315d38;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.buyer-chat-online-dot {
+    width: 11px;
+    height: 11px;
+    background: #398653;
+    border: 2px solid white;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -1px;
+    right: -2px;
+}
+
+.buyer-chat-list-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.buyer-chat-list-top,
+.buyer-chat-list-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+}
+
+.buyer-chat-list-top h4 {
+    font-size: 12px;
+    font-weight: 750;
+    color: #283329;
+    margin: 1px 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.buyer-chat-list-top > span {
+    font-size: 9px;
+    color: #91998f;
+    flex-shrink: 0;
+}
+
+.buyer-chat-list-bottom {
+    margin-top: 7px;
+}
+
+.buyer-chat-list-bottom p {
+    font-size: 10px;
+    color: #899188;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.buyer-chat-unread {
+    min-width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #c83d4d;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.buyer-chat-product-label {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #f1f3ef;
+    color: #6d786a;
+    font-size: 9px;
+}
+
+.buyer-chat-sidebar-footer {
+    min-height: 47px;
+    border-top: 1px solid #edf0e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #899487;
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+.buyer-chat-sidebar-footer svg {
+    color: #78a96b;
+}
+
+.buyer-chat-no-results {
+    padding: 45px 10px;
+    text-align: center;
+    color: #a0a89e;
+}
+
+.buyer-chat-no-results p {
+    font-size: 12px;
+}
+
+/* Conversation */
+
+.buyer-chat-conversation {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fffdf8;
+    position: relative;
+}
+
+.buyer-chat-conversation-header {
+    height: 73px;
+    padding: 0 22px;
+    background: #fff;
+    border-bottom: 1px solid #e9ece5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.buyer-chat-avatar.large {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.buyer-chat-person-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.buyer-chat-person-info h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 750;
+    color: #273128;
+}
+
+.buyer-chat-person-info p {
+    margin: 5px 0 0;
+    font-size: 10px;
+    color: #8b9589;
+}
+
+.buyer-chat-person-info .online-text {
+    color: #398653;
+    font-weight: 650;
+}
+
+.buyer-chat-dot-separator {
+    padding: 0 6px;
+    color: #c1c7bd;
+}
+
+.buyer-chat-header-actions {
+    display: flex;
+    gap: 7px;
+    position: relative;
+}
+
+.buyer-chat-header-actions button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #788276;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.buyer-chat-header-actions button:hover {
+    color: #c83d4d;
+    background: #f7ebed;
+}
+
+.buyer-chat-options {
+    position: absolute;
+    z-index: 5;
+    top: 43px;
+    right: 0;
+    width: 190px;
+    padding: 13px;
+    background: white;
+    border: 1px solid #e9ece5;
+    border-radius: 11px;
+    box-shadow: 0 10px 30px rgba(30, 50, 30, 0.12);
+    animation: buyerChatFadeIn 0.2s ease;
+}
+
+.buyer-chat-options div + div {
+    border-top: 1px solid #eef0eb;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+.buyer-chat-options strong,
+.buyer-chat-options span {
+    display: block;
+}
+
+.buyer-chat-options strong {
+    font-size: 10px;
+    color: #303b30;
+}
+
+.buyer-chat-options span {
+    margin-top: 4px;
+    font-size: 10px;
+    color: #828c7e;
+    word-break: break-word;
+}
+
+/* Order Strip */
+
+.buyer-chat-order-strip {
+    min-height: 65px;
+    margin: 15px 20px 5px;
+    padding: 10px 13px;
+    background: #fff;
+    border: 1px solid #eceee7;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+}
+
+.buyer-chat-order-icon {
+    width: 36px;
+    height: 36px;
+    background: #f7ebed;
+    color: #c83d4d;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.buyer-chat-order-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.buyer-chat-order-info span {
+    display: block;
+    color: #a0a79d;
+    font-size: 8px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.buyer-chat-order-info strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #333e33;
+}
+
+.buyer-chat-order-id {
+    color: #788475;
+    font-size: 9px;
+    font-weight: 650;
+    text-align: right;
+}
+
+/* Message Area */
+
+.buyer-chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 23px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    background-image: radial-gradient(#e9e9dd 0.6px, transparent 0.6px);
+    background-size: 19px 19px;
+}
+
+.buyer-chat-date {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.buyer-chat-date span {
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: #fff;
+    color: #939b90;
+    font-size: 9px;
+    box-shadow: 0 2px 8px rgba(30, 40, 20, 0.04);
+}
+
+.buyer-chat-message-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 85%;
+    animation: buyerChatMessageIn 0.25s ease;
+}
+
+.buyer-chat-message-row.sent {
+    align-self: flex-end;
+}
+
+.buyer-chat-message-row.received {
+    align-self: flex-start;
+}
+
+.buyer-chat-mini-avatar {
+    width: 27px;
+    height: 27px;
+    border-radius: 9px;
+    background: #dcebd5;
+    color: #315d38;
+    font-size: 8px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.buyer-chat-message-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.buyer-chat-bubble {
+    padding: 12px 15px;
+    border-radius: 14px;
+    font-size: 11px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.received .buyer-chat-bubble {
+    background: #fff;
+    color: #3d493d;
+    border: 1px solid #eceee8;
+    border-bottom-left-radius: 4px;
+}
+
+.sent .buyer-chat-bubble {
+    background: #c83d4d;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.buyer-chat-message-time {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 8px;
+    color: #969f93;
+}
+
+.sent .buyer-chat-message-time {
+    justify-content: flex-end;
+}
+
+.buyer-chat-read-icon {
+    color: #5b9eae;
+}
+
+.buyer-chat-empty {
+    margin: auto;
+    max-width: 250px;
+    text-align: center;
+    animation: buyerChatFadeIn 0.4s ease;
+}
+
+.buyer-chat-empty-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    border-radius: 19px;
+    background: #f7ebed;
+    color: #c83d4d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.buyer-chat-empty h3 {
+    font-size: 15px;
+    color: #344034;
+    margin: 0 0 7px;
+}
+
+.buyer-chat-empty p {
+    color: #929a8e;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Input */
+
+.buyer-chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 19px 9px;
+    background: #fff;
+    border-top: 1px solid #e9ece5;
+    flex-shrink: 0;
+}
+
+.buyer-chat-input-box {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 12px;
+    border: 1px solid #e8ebe4;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    transition: 0.25s ease;
+}
+
+.buyer-chat-input-box:focus-within {
+    border-color: #c83d4d;
+    box-shadow: 0 0 0 3px rgba(200, 61, 77, 0.07);
+}
+
+.buyer-chat-input-box input {
+    flex: 1;
+    min-width: 0;
+    height: 43px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #303a30;
+    font-size: 11px;
+}
+
+.buyer-chat-input-box input::placeholder {
+    color: #a0a89e;
+}
+
+.buyer-chat-attachment,
+.buyer-chat-emoji {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #8c9689;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+    flex-shrink: 0;
+}
+
+.buyer-chat-attachment:hover,
+.buyer-chat-emoji:hover {
+    color: #c83d4d;
+}
+
+.buyer-chat-send {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 12px;
+    background: #c83d4d;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+    flex-shrink: 0;
+}
+
+.buyer-chat-send:hover:not(:disabled) {
+    background: #a92e3d;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(200, 61, 77, 0.2);
+}
+
+.buyer-chat-send:disabled {
+    background: #e6a9af;
+    cursor: not-allowed;
+}
+
+.buyer-chat-bottom-note {
+    padding: 0 10px 11px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #a0a79d;
+    font-size: 9px;
+    flex-shrink: 0;
+}
+
+.buyer-chat-bottom-note svg {
+    color: #78a96b;
+}
+
+/* Empty Selection */
+
+.buyer-chat-select-empty {
+    margin: auto;
+    text-align: center;
+    color: #9ca598;
+}
+
+.buyer-chat-select-empty > svg {
+    color: #c83d4d;
+    margin-bottom: 12px;
+}
+
+.buyer-chat-select-empty h3 {
+    color: #394439;
+    font-size: 17px;
+    margin: 0 0 7px;
+}
+
+.buyer-chat-select-empty p {
+    font-size: 11px;
+    margin: 0;
+}
+
+/* Animations */
+
+@keyframes buyerChatOverlayIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes buyerChatSlideIn {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes buyerChatFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes buyerChatMessageIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+
+.buyer-chat-back {
+    display: none;
+    border: none;
+    background: transparent;
+    color: #657064;
+    cursor: pointer;
+    padding: 5px;
+}
+
+@media (max-width: 760px) {
+    .buyer-chat-drawer {
+        width: min(100%, 560px);
+    }
+
+    .buyer-chat-sidebar {
+        width: 270px;
+        min-width: 270px;
+    }
+
+    .buyer-chat-order-id {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 560px) {
+    .buyer-chat-drawer {
+        width: 100%;
+    }
+
+    .buyer-chat-topbar {
+        min-height: 66px;
+        padding: 0 15px;
+    }
+
+    .buyer-chat-brand h2 {
+        font-size: 16px;
+    }
+
+    .buyer-chat-layout {
+        position: relative;
+    }
+
+    .buyer-chat-sidebar {
+        width: 100%;
+        min-width: 100%;
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        transition: transform 0.3s ease;
+    }
+
+    .buyer-chat-sidebar.mobile-hidden {
+        transform: translateX(-100%);
+        pointer-events: none;
+    }
+
+    .buyer-chat-conversation {
+        width: 100%;
+        min-width: 100%;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+    }
+
+    .buyer-chat-conversation:not(.mobile-visible) {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .buyer-chat-back {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .buyer-chat-conversation-header {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .buyer-chat-order-strip {
+        margin: 11px 12px 3px;
+        padding: 9px;
+    }
+
+    .buyer-chat-messages {
+        padding: 17px 13px;
+    }
+
+    .buyer-chat-message-row {
+        max-width: 92%;
+    }
+
+    .buyer-chat-input-area {
+        padding: 11px 10px 7px;
+    }
+
+    .buyer-chat-bottom-note {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 360px) {
+    .buyer-chat-header-actions {
+        gap: 0;
+    }
+
+    .buyer-chat-header-actions button {
+        width: 29px;
+    }
+
+    .buyer-chat-order-id {
+        max-width: 85px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .buyer-chat-overlay,
+    .buyer-chat-drawer,
+    .buyer-chat-message-row {
+        animation: none;
+    }
+
+    .buyer-chat-sidebar,
+    .buyer-chat-close,
+    .buyer-chat-send {
+        transition: none;
+    }
+}

@@ -1,6 +1,8 @@
 
 import React, { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import axios from "axios"
+import cookie from "js-cookie"
 import {
   ShoppingBasket,
   Leaf,
@@ -9,14 +11,15 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  CheckCircle2,
-  MapPin,
-  Store
+  CheckCircle2
 } from "lucide-react"
 import "../Styles/Buyers/Login.css"
 
 const BuyerLogin = () => {
   const [showPassword, setShowPassword] = useState(false)
+  const [loading, setLoading] = useState(false)
+
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (window.AOS) {
@@ -29,6 +32,51 @@ const BuyerLogin = () => {
       window.AOS.refresh()
     }
   }, [])
+
+  const handleLogin = async (e) => {
+    e.preventDefault()
+
+    if (loading) return
+
+    setLoading(true)
+
+    let formData = new FormData(e.currentTarget)
+
+    let buyerData = {
+      email: formData.get("email"),
+      password: formData.get("password")
+    }
+
+    try {
+      let response = await axios.post(
+        "http://localhost:5000/buyers/login",
+        buyerData
+      )
+
+      if (response.data.success) {
+        cookie.set("buyerToken", response.data.token)
+
+        localStorage.setItem(
+          "buyerData",
+          JSON.stringify(response.data.buyer)
+        )
+
+        window.dispatchEvent(new Event("authChange"))
+
+        alert(response.data.message)
+
+        navigate("/")
+      }
+
+    } catch (error) {
+      alert(
+        error.response?.data?.message ||
+        "Something went wrong. Please try again."
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <main className="buyer-login-page">
@@ -98,7 +146,7 @@ const BuyerLogin = () => {
             </p>
           </div>
 
-          <form className="buyer-login-form">
+          <form className="buyer-login-form" onSubmit={handleLogin}>
             <div className="buyer-login-input-group" data-aos="fade-up" data-aos-delay="150">
               <label>
                 Email Address <span>*</span>
@@ -154,13 +202,14 @@ const BuyerLogin = () => {
             </div>
 
             <button
-              type="button"
+              type="submit"
               className="buyer-login-submit"
               data-aos="fade-up"
               data-aos-delay="400"
+              disabled={loading}
             >
-              Login to Your Account
-              <ArrowRight size={19} />
+              {loading ? "Logging in..." : "Login to Your Account"}
+              {!loading && <ArrowRight size={19} />}
             </button>
           </form>
 
